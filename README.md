@@ -89,5 +89,5 @@ I am pursuing a B.Tech in Computer Science and Engineering (IoT) at ACE Engineer
 <p>
   <a href="https://www.linkedin.com/in/venkata-manohar-goplar"><strong>LinkedIn</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/Venkatamanohar369"><strong>GitHub</strong></a> &nbsp;|&nbsp;
-  <a href="mailto:venkatamanoharan7@gmail.com"><strong>Email</strong></a>
+  <a href="mailto:venkatamanoharan7@gmail.com"><strong>venkatamanoharan7@gmail.com</strong></a>
 </p>
