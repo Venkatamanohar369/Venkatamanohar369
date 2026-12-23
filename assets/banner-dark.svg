@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200" role="img" aria-label="Venkata Manohar Goplar - Embedded Systems and IoT Engineer">
+  <rect width="800" height="200" rx="8" fill="#0B192C" />
+  <rect x="0.5" y="0.5" width="799" height="199" rx="8" fill="none" stroke="#1E293B" stroke-width="1" />
+
+  
+  <g fill="none" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M510 40 H575 L600 65 H690 L710 45 H765" />
+    <path d="M540 85 H620 L645 110 H745" />
+    <path d="M500 135 H565 L590 110 H625" />
+    <path d="M585 160 H665 L695 130 H770" />
+    <path d="M645 110 V160 L665 180 H730" />
+    <path d="M690 65 V90 L715 115" />
+  </g>
+  <g fill="none" stroke="#14B8A6" stroke-width="1.5" stroke-opacity="0.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M560 65 H600 L625 90 H715" />
+    <path d="M605 140 H655 L680 115 H745" />
+  </g>
+  <g fill="#0B192C" stroke="#14B8A6" stroke-width="1.5">
+    <circle cx="560" cy="65" r="3.5" />
+    <circle cx="715" cy="90" r="3.5" />
+    <circle cx="605" cy="140" r="3.5" />
+    <circle cx="745" cy="115" r="3.5" />
+  </g>
+  <g fill="#334155">
+    <circle cx="510" cy="40" r="3" />
+    <circle cx="765" cy="45" r="3" />
+    <circle cx="540" cy="85" r="3" />
+    <circle cx="500" cy="135" r="3" />
+    <circle cx="585" cy="160" r="3" />
+    <circle cx="770" cy="130" r="3" />
+    <circle cx="730" cy="180" r="3" />
+  </g>
+
+  
+  <rect x="44" y="54" width="4" height="92" rx="2" fill="#14B8A6" />
+
+  
+  <text x="64" y="96" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="-0.3">
+    Venkata Manohar Goplar
+  </text>
+  <text x="64" y="130" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" letter-spacing="0.4">
+    Embedded Systems and IoT Engineer
+  </text>
+</svg>
