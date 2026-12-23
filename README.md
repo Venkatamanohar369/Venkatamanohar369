@@ -59,9 +59,9 @@ I am pursuing a B.Tech in Computer Science and Engineering (IoT) at ACE Engineer
 | :--- | :--- | :--- | :--- |
 | **LabelFree-RegTest** | Preventing silent failures in compressed edge AI models through label-free behavioural regression testing. | Python, PyTorch, ONNX Runtime, OpenVINO, NNCF, Streamlit, GitHub Actions | [Repository](https://github.com/Venkatamanohar369/Preventing-Silent-Failures-in-Compressed-Edge-AI-Models) |
 | **PredBelt** | Conveyor belt health monitoring system (team lead of 3). | Raspberry Pi 4B, YOLOv8n, ESP32 | - |
-| **ESP32-CAM Smart Surveillance Robot** | Smart surveillance robot built around ESP32-CAM. | ESP32-CAM | - |
+| **ESP32-CAM Smart Surveillance Robot** | Smart surveillance robot built around ESP32-CAM. | ESP32-CAM | [Repository](https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot) |
 | **Smart Factory Monitor** | Smart factory monitoring system. | - | - |
-| **Smart Greenhouse Automation** | No-code smart greenhouse automation system. | ESP32, MQTT, Google Blockly | - |
+| **Smart Greenhouse Automation** | No-code smart greenhouse automation system. | ESP32, MQTT, Google Blockly | [Repository](https://github.com/Venkatamanohar369/Smart-Greenhouse-Automation-System) |
 
 ---
 
