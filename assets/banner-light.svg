@@ -41,13 +41,13 @@
   </style>
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#080C17" />
-      <stop offset="55%" stop-color="#192536" />
-      <stop offset="100%" stop-color="#0F1324" />
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#F4F8FC" />
+      <stop offset="100%" stop-color="#EBF2FA" />
     </linearGradient>
     <linearGradient id="accentBar" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#4E9BF5" />
-      <stop offset="100%" stop-color="#5FE3F0" />
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0D9488" />
     </linearGradient>
     <radialGradient id="sceneGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#5FE3F0" stop-opacity="0.22" />
@@ -77,9 +77,9 @@
   </defs>
 
   <rect width="900" height="290" rx="14" fill="url(#bgGrad)" />
-  <rect x="0.75" y="0.75" width="898.5" height="288.5" rx="13.5" fill="none" stroke="#2A3A52" stroke-width="1.5" />
+  <rect x="0.75" y="0.75" width="898.5" height="288.5" rx="13.5" fill="none" stroke="#CBD5E1" stroke-width="1.5" />
 
-  <g mask="url(#gridMask)" stroke="#2A3A52" stroke-width="0.9" opacity="0.55">
+  <g mask="url(#gridMask)" stroke="#CBD5E1" stroke-width="0.9" opacity="0.55">
     <line x1="673.83" y1="-15.2" x2="338.68" y2="178.3" />
     <line x1="696.17" y1="-15.2" x2="1031.32" y2="178.3" />
     <line x1="696.17" y1="-2.3" x2="361.02" y2="191.2" />
@@ -118,7 +118,7 @@
     <line x1="316.33" y1="204.1" x2="651.48" y2="397.6" />
   </g>
   <ellipse cx="685.0" cy="164.0" rx="205" ry="125" fill="url(#sceneGlow)" />
-  <polygon points="685.0,91.23 841.4,181.53 685.0,271.82 528.6,181.53" fill="#080C17" opacity="0.38" filter="url(#softBlur)" />
+  <polygon points="685.0,91.23 841.4,181.53 685.0,271.82 528.6,181.53" fill="#64748B" opacity="0.28" filter="url(#softBlur)" />
 <g>
   <polygon points="528.6,165.83 685.0,256.13 685.0,264.3 528.6,174.0" fill="#091B29" stroke="#1E4E68" stroke-width="1.0" stroke-linejoin="round" />
   <polygon points="841.4,165.83 685.0,256.13 685.0,264.3 841.4,174.0" fill="#06131E" stroke="#1E4E68" stroke-width="1.0" stroke-linejoin="round" />
@@ -323,7 +323,7 @@
   <ellipse cx="685.0" cy="150.78" rx="12" ry="7" fill="none" stroke="#5FE3F0" stroke-width="1.6" filter="url(#glowDot)" />
   <ellipse cx="685.0" cy="150.78" rx="5" ry="3" fill="#4E9BF5" filter="url(#glowDot)" />
   <ellipse cx="643.29" cy="154.0" rx="2.6" ry="1.6" fill="#5FE3F0" />
-  <polygon points="677.55,95.53 699.9,108.42 677.55,121.33 655.21,108.42" fill="#080C17" opacity="0.35" filter="url(#chipShadow)" />
+  <polygon points="677.55,95.53 699.9,108.42 677.55,121.33 655.21,108.42" fill="#64748B" opacity="0.25" filter="url(#chipShadow)" />
   <line x1="677.55" y1="108.42" x2="677.55" y2="77.25" stroke="#5FE3F0" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.75" />
 <g opacity="0.95">
   <polygon points="655.21,51.45 677.55,64.35 677.55,90.15 655.21,77.25" fill="#2BA9BD" stroke="#B5F4FA" stroke-width="0.9" stroke-linejoin="round" />
@@ -331,7 +331,7 @@
   <polygon points="677.55,38.55 699.9,51.45 677.55,64.35 655.21,51.45" fill="#5FE3F0" stroke="#B5F4FA" stroke-width="0.9" stroke-linejoin="round" />
 </g>
   <polygon points="677.55,45.39 687.61,51.19 677.55,57.0 667.5,51.19" fill="#FFFFFF" opacity="0.28" />
-  <polygon points="747.38,120.57 771.95,134.76 747.38,148.95 722.8,134.76" fill="#080C17" opacity="0.35" filter="url(#chipShadow)" />
+  <polygon points="747.38,120.57 771.95,134.76 747.38,148.95 722.8,134.76" fill="#64748B" opacity="0.25" filter="url(#chipShadow)" />
   <line x1="747.38" y1="134.76" x2="747.38" y2="94.99" stroke="#A97CF5" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.75" />
 <g opacity="0.95">
   <polygon points="722.8,66.61 747.38,80.8 747.38,109.18 722.8,94.99" fill="#7E52CC" stroke="#CDB2FF" stroke-width="0.9" stroke-linejoin="round" />
@@ -339,7 +339,7 @@
   <polygon points="747.38,52.42 771.95,66.61 747.38,80.8 722.8,66.61" fill="#A97CF5" stroke="#CDB2FF" stroke-width="0.9" stroke-linejoin="round" />
 </g>
   <polygon points="747.38,59.94 758.44,66.32 747.38,72.71 736.32,66.32" fill="#FFFFFF" opacity="0.28" />
-  <polygon points="750.17,194.64 770.28,206.25 750.17,217.86 730.06,206.25" fill="#080C17" opacity="0.35" filter="url(#chipShadow)" />
+  <polygon points="750.17,194.64 770.28,206.25 750.17,217.86 730.06,206.25" fill="#64748B" opacity="0.25" filter="url(#chipShadow)" />
   <line x1="750.17" y1="206.25" x2="750.17" y2="177.22" stroke="#4E9BF5" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.75" />
 <g opacity="0.95">
   <polygon points="730.06,154.0 750.17,165.62 750.17,188.84 730.06,177.22" fill="#2F74C9" stroke="#A6CCFF" stroke-width="0.9" stroke-linejoin="round" />
@@ -350,16 +350,16 @@
 
   <rect x="44" y="46" width="5" height="198" rx="2.5" fill="url(#accentBar)" />
 
-  <rect x="66" y="46" width="234" height="28" rx="14" fill="#0F223A" stroke="#1E4E68" stroke-width="1" />
-  <circle cx="82" cy="60" r="4" fill="#5FE3F0" />
-  <text x="94" y="64.5" fill="#4E9BF5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.1">EMBEDDED · IIOT · EDGE AI</text>
+  <rect x="66" y="46" width="234" height="28" rx="14" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="1" />
+  <circle cx="82" cy="60" r="4" fill="#0284C7" />
+  <text x="94" y="64.5" fill="#0369A1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.1">EMBEDDED · IIOT · EDGE AI</text>
 
-  <text x="66" y="118" fill="#E3E5E4" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-weight="700" letter-spacing="-0.5">Venkata Manohar Goplar</text>
-  <text x="66" y="152" fill="#A3AEBB" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500">Embedded Systems &amp; IoT Engineer · Hyderabad</text>
-  <text x="66" y="180" fill="#7C8792" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400">Firmware · IIoT Telemetry · Edge AI · Hardware</text>
+  <text x="66" y="118" fill="#0F172A" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-weight="700" letter-spacing="-0.5">Venkata Manohar Goplar</text>
+  <text x="66" y="152" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500">Embedded Systems &amp; IoT Engineer · Hyderabad</text>
+  <text x="66" y="180" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400">Firmware · IIoT Telemetry · Edge AI · Hardware</text>
 
-  <rect x="66" y="211" width="322" height="34" rx="9" fill="#5FE3F0" opacity="0.22" />
-  <rect x="66" y="208" width="322" height="34" rx="9" fill="#0D2426" stroke="#1F8294" stroke-width="1.2" />
-  <circle class="status-dot" cx="84" cy="225" r="4.5" fill="#5FE3F0" />
-  <text x="98" y="229.5" fill="#5FE3F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Open to Embedded, Firmware &amp; IIoT Roles</text>
+  <rect x="66" y="211" width="322" height="34" rx="9" fill="#0D9488" opacity="0.18" />
+  <rect x="66" y="208" width="322" height="34" rx="9" fill="#CCFBF1" stroke="#99F6E4" stroke-width="1.2" />
+  <circle class="status-dot" cx="84" cy="225" r="4.5" fill="#0F766E" />
+  <text x="98" y="229.5" fill="#0F766E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Open to Embedded, Firmware &amp; IIoT Roles</text>
 </svg>
