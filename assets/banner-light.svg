@@ -10,20 +10,27 @@
       stroke-dashoffset: 0;
       animation: traceDrawOnce 1.8s ease-out 0s 1, traceDrawLoop 10s ease-in-out 2.5s infinite;
     }
-    /* Smooth continuous 3D impeller rotation + airflow ring pulse */
-    .fan-rotor {
+    /* Smooth continuous 3D impeller rotation + moving shadow + dual 3D airflow vortex rings */
+    .fan-rotor, .fan-shadow {
       transform-origin: 0px 0px;
-      animation: fanSpin 1.15s linear infinite;
+      animation: fanSpin 1.1s linear infinite;
     }
-    .airflow-ring {
+    .airflow-ring-1 {
+      transform-box: fill-box;
+      transform-origin: center;
       animation: airflowLift 2.4s ease-out infinite;
+    }
+    .airflow-ring-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: airflowLift 2.4s ease-out 1.2s infinite;
     }
     .fan-gauge-fill {
       stroke-dasharray: 100;
       stroke-dashoffset: 100;
       animation: gaugeRamp 6s ease-in-out infinite;
     }
-    svg:hover .fan-rotor {
+    svg:hover .fan-rotor, svg:hover .fan-shadow {
       animation: fanSpin 0.45s linear infinite;
     }
     svg:hover .fan-gauge-fill {
@@ -49,8 +56,8 @@
       100% { transform: rotate(360deg); }
     }
     @keyframes airflowLift {
-      0% { transform: translateY(0px); opacity: 0.55; }
-      100% { transform: translateY(-10px); opacity: 0; }
+      0% { transform: translateY(0px) scale(0.92); opacity: 0.65; }
+      100% { transform: translateY(-14px) scale(1.16); opacity: 0; }
     }
     @keyframes gaugeRamp {
       0%, 8% { stroke-dashoffset: 100; }
@@ -58,13 +65,13 @@
       92%, 100% { stroke-dashoffset: 100; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .status-dot, .trace-draw, .fan-rotor, .airflow-ring, .fan-gauge-fill {
+      .status-dot, .trace-draw, .fan-rotor, .fan-shadow, .airflow-ring-1, .airflow-ring-2, .fan-gauge-fill {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
         stroke-dashoffset: 0 !important;
       }
-      .airflow-ring {
+      .airflow-ring-1, .airflow-ring-2 {
         opacity: 0 !important;
       }
       .fan-gauge-fill {
@@ -367,27 +374,39 @@
   <ellipse cx="685.0" cy="131.17" rx="37.5" ry="21.65" fill="#475569" stroke="#64748B" stroke-width="0.9" />
   <ellipse cx="685.0" cy="132.77" rx="35.0" ry="20.21" fill="#111A28" stroke="#475569" stroke-width="0.7" />
   <ellipse cx="685.0" cy="134.77" rx="32.4" ry="18.71" fill="#060910" />
-  <g transform="translate(685.0, 135.37) scale(1, 0.57735)">
+  <g transform="translate(685.0, 135.57) scale(1, 0.57735)">
     <g transform="rotate(22)"><path d="M 9,-2.5 L 15,-6 L 17,-4 L 22,-8 L 24,-6 L 31,-11 L 32,-6 L 10,3.5 Z" fill="#243042" stroke="#64748B" stroke-width="0.7" stroke-linejoin="round" /></g>
       <g transform="rotate(112)"><path d="M 9,-2.5 L 15,-6 L 17,-4 L 22,-8 L 24,-6 L 31,-11 L 32,-6 L 10,3.5 Z" fill="#243042" stroke="#64748B" stroke-width="0.7" stroke-linejoin="round" /></g>
       <g transform="rotate(202)"><path d="M 9,-2.5 L 15,-6 L 17,-4 L 22,-8 L 24,-6 L 31,-11 L 32,-6 L 10,3.5 Z" fill="#243042" stroke="#64748B" stroke-width="0.7" stroke-linejoin="round" /></g>
       <g transform="rotate(292)"><path d="M 9,-2.5 L 15,-6 L 17,-4 L 22,-8 L 24,-6 L 31,-11 L 32,-6 L 10,3.5 Z" fill="#243042" stroke="#64748B" stroke-width="0.7" stroke-linejoin="round" /></g>
   </g>
-  <g transform="translate(685.0, 133.37) scale(1, 0.57735)">
-    <g class="fan-rotor">
-      <g transform="rotate(0.0)"><path d="M 8,-3.2 C 15,-14.5 25,-17.5 31,-7.5 A 31.8,31.8 0 0,1 26.5,14.5 C 19.5,13.0 12.5,8.5 7.5,4.2 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.0" stroke-linejoin="round" /><path d="M 10,-2.0 C 16.5,-11.0 24,-13.5 29,-6.0" fill="none" stroke="#233044" stroke-width="1.8" stroke-linecap="round" opacity="0.75" /></g>
-        <g transform="rotate(51.43)"><path d="M 8,-3.2 C 15,-14.5 25,-17.5 31,-7.5 A 31.8,31.8 0 0,1 26.5,14.5 C 19.5,13.0 12.5,8.5 7.5,4.2 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.0" stroke-linejoin="round" /><path d="M 10,-2.0 C 16.5,-11.0 24,-13.5 29,-6.0" fill="none" stroke="#233044" stroke-width="1.8" stroke-linecap="round" opacity="0.75" /></g>
-        <g transform="rotate(102.86)"><path d="M 8,-3.2 C 15,-14.5 25,-17.5 31,-7.5 A 31.8,31.8 0 0,1 26.5,14.5 C 19.5,13.0 12.5,8.5 7.5,4.2 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.0" stroke-linejoin="round" /><path d="M 10,-2.0 C 16.5,-11.0 24,-13.5 29,-6.0" fill="none" stroke="#233044" stroke-width="1.8" stroke-linecap="round" opacity="0.75" /></g>
-        <g transform="rotate(154.29)"><path d="M 8,-3.2 C 15,-14.5 25,-17.5 31,-7.5 A 31.8,31.8 0 0,1 26.5,14.5 C 19.5,13.0 12.5,8.5 7.5,4.2 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.0" stroke-linejoin="round" /><path d="M 10,-2.0 C 16.5,-11.0 24,-13.5 29,-6.0" fill="none" stroke="#233044" stroke-width="1.8" stroke-linecap="round" opacity="0.75" /></g>
-        <g transform="rotate(205.71)"><path d="M 8,-3.2 C 15,-14.5 25,-17.5 31,-7.5 A 31.8,31.8 0 0,1 26.5,14.5 C 19.5,13.0 12.5,8.5 7.5,4.2 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.0" stroke-linejoin="round" /><path d="M 10,-2.0 C 16.5,-11.0 24,-13.5 29,-6.0" fill="none" stroke="#233044" stroke-width="1.8" stroke-linecap="round" opacity="0.75" /></g>
-        <g transform="rotate(257.14)"><path d="M 8,-3.2 C 15,-14.5 25,-17.5 31,-7.5 A 31.8,31.8 0 0,1 26.5,14.5 C 19.5,13.0 12.5,8.5 7.5,4.2 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.0" stroke-linejoin="round" /><path d="M 10,-2.0 C 16.5,-11.0 24,-13.5 29,-6.0" fill="none" stroke="#233044" stroke-width="1.8" stroke-linecap="round" opacity="0.75" /></g>
-        <g transform="rotate(308.57)"><path d="M 8,-3.2 C 15,-14.5 25,-17.5 31,-7.5 A 31.8,31.8 0 0,1 26.5,14.5 C 19.5,13.0 12.5,8.5 7.5,4.2 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.0" stroke-linejoin="round" /><path d="M 10,-2.0 C 16.5,-11.0 24,-13.5 29,-6.0" fill="none" stroke="#233044" stroke-width="1.8" stroke-linecap="round" opacity="0.75" /></g>
+  <g transform="translate(685.0, 134.67) scale(1, 0.57735)">
+    <g class="fan-shadow">
+      <path transform="rotate(0.0)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.6" />
+        <path transform="rotate(51.43)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.6" />
+        <path transform="rotate(102.86)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.6" />
+        <path transform="rotate(154.29)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.6" />
+        <path transform="rotate(205.71)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.6" />
+        <path transform="rotate(257.14)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.6" />
+        <path transform="rotate(308.57)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.6" />
     </g>
-    <circle cx="0" cy="0" r="10.5" fill="#090C12" stroke="#E2E8F0" stroke-width="1.2" />
-    <circle cx="0" cy="0" r="7.4" fill="none" stroke="#233044" stroke-width="0.9" />
+  </g>
+  <g transform="translate(685.0, 133.17) scale(1, 0.57735)">
+    <g class="fan-rotor">
+      <g transform="rotate(0.0)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.05" stroke-linejoin="round" /><path d="M 11.2,-1.5 C 16.5,-6.4 22.8,-7.2 28.2,-1.8" fill="none" stroke="#233044" stroke-width="1.7" stroke-linecap="round" opacity="0.8" /></g>
+        <g transform="rotate(51.43)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.05" stroke-linejoin="round" /><path d="M 11.2,-1.5 C 16.5,-6.4 22.8,-7.2 28.2,-1.8" fill="none" stroke="#233044" stroke-width="1.7" stroke-linecap="round" opacity="0.8" /></g>
+        <g transform="rotate(102.86)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.05" stroke-linejoin="round" /><path d="M 11.2,-1.5 C 16.5,-6.4 22.8,-7.2 28.2,-1.8" fill="none" stroke="#233044" stroke-width="1.7" stroke-linecap="round" opacity="0.8" /></g>
+        <g transform="rotate(154.29)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.05" stroke-linejoin="round" /><path d="M 11.2,-1.5 C 16.5,-6.4 22.8,-7.2 28.2,-1.8" fill="none" stroke="#233044" stroke-width="1.7" stroke-linecap="round" opacity="0.8" /></g>
+        <g transform="rotate(205.71)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.05" stroke-linejoin="round" /><path d="M 11.2,-1.5 C 16.5,-6.4 22.8,-7.2 28.2,-1.8" fill="none" stroke="#233044" stroke-width="1.7" stroke-linecap="round" opacity="0.8" /></g>
+        <g transform="rotate(257.14)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.05" stroke-linejoin="round" /><path d="M 11.2,-1.5 C 16.5,-6.4 22.8,-7.2 28.2,-1.8" fill="none" stroke="#233044" stroke-width="1.7" stroke-linecap="round" opacity="0.8" /></g>
+        <g transform="rotate(308.57)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#0C1018" stroke="#F8FAFC" stroke-width="1.05" stroke-linejoin="round" /><path d="M 11.2,-1.5 C 16.5,-6.4 22.8,-7.2 28.2,-1.8" fill="none" stroke="#233044" stroke-width="1.7" stroke-linecap="round" opacity="0.8" /></g>
+    </g>
+    <circle cx="0" cy="0" r="10.2" fill="#090C12" stroke="#E2E8F0" stroke-width="1.2" />
+    <circle cx="0" cy="0" r="7.2" fill="none" stroke="#233044" stroke-width="0.9" />
     <circle cx="0" cy="0" r="3.6" fill="#0D9488" filter="url(#glowDot)" />
   </g>
-  <ellipse class="airflow-ring" cx="685.0" cy="128.17" rx="26.0" ry="15.0" fill="none" stroke="#0D9488" stroke-width="1.1" />
+  <ellipse class="airflow-ring-1" cx="685.0" cy="129.17" rx="26.0" ry="15.0" fill="none" stroke="#0D9488" stroke-width="1.15" />
+  <ellipse class="airflow-ring-2" cx="685.0" cy="129.17" rx="26.0" ry="15.0" fill="none" stroke="#0284C7" stroke-width="1.0" />
 
   <rect x="614" y="256" width="142" height="22" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" opacity="0.95" />
   <text x="624" y="270.5" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600">FAN 0</text>
