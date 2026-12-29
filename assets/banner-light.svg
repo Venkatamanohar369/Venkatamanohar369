@@ -350,16 +350,13 @@
   <ellipse class="fan-ring-glow" cx="685.0" cy="132.03" rx="33.5" ry="19.34" fill="none" stroke="#0D9488" stroke-width="1.6" filter="url(#glowDot)" />
   <g transform="translate(685.0, 133.43) scale(1, 0.57735)">
     <g class="fan-rotor">
-      <g transform="rotate(0.0)"><path d="M 4,-2 L 18,-13 Q 27,-9 28,-1 L 23,5 Q 14,3 5,2 Z" fill="#38BDF8" opacity="0.92" /><path d="M 5,-1.5 L 18,-11.5 Q 25,-8 27,-1" fill="none" stroke="#E0F2FE" stroke-width="1.1" stroke-linecap="round" opacity="0.88" /></g>
-        <g transform="rotate(51.43)"><path d="M 4,-2 L 18,-13 Q 27,-9 28,-1 L 23,5 Q 14,3 5,2 Z" fill="#38BDF8" opacity="0.92" /><path d="M 5,-1.5 L 18,-11.5 Q 25,-8 27,-1" fill="none" stroke="#E0F2FE" stroke-width="1.1" stroke-linecap="round" opacity="0.88" /></g>
-        <g transform="rotate(102.86)"><path d="M 4,-2 L 18,-13 Q 27,-9 28,-1 L 23,5 Q 14,3 5,2 Z" fill="#38BDF8" opacity="0.92" /><path d="M 5,-1.5 L 18,-11.5 Q 25,-8 27,-1" fill="none" stroke="#E0F2FE" stroke-width="1.1" stroke-linecap="round" opacity="0.88" /></g>
-        <g transform="rotate(154.29)"><path d="M 4,-2 L 18,-13 Q 27,-9 28,-1 L 23,5 Q 14,3 5,2 Z" fill="#38BDF8" opacity="0.92" /><path d="M 5,-1.5 L 18,-11.5 Q 25,-8 27,-1" fill="none" stroke="#E0F2FE" stroke-width="1.1" stroke-linecap="round" opacity="0.88" /></g>
-        <g transform="rotate(205.71)"><path d="M 4,-2 L 18,-13 Q 27,-9 28,-1 L 23,5 Q 14,3 5,2 Z" fill="#38BDF8" opacity="0.92" /><path d="M 5,-1.5 L 18,-11.5 Q 25,-8 27,-1" fill="none" stroke="#E0F2FE" stroke-width="1.1" stroke-linecap="round" opacity="0.88" /></g>
-        <g transform="rotate(257.14)"><path d="M 4,-2 L 18,-13 Q 27,-9 28,-1 L 23,5 Q 14,3 5,2 Z" fill="#38BDF8" opacity="0.92" /><path d="M 5,-1.5 L 18,-11.5 Q 25,-8 27,-1" fill="none" stroke="#E0F2FE" stroke-width="1.1" stroke-linecap="round" opacity="0.88" /></g>
-        <g transform="rotate(308.57)"><path d="M 4,-2 L 18,-13 Q 27,-9 28,-1 L 23,5 Q 14,3 5,2 Z" fill="#38BDF8" opacity="0.92" /><path d="M 5,-1.5 L 18,-11.5 Q 25,-8 27,-1" fill="none" stroke="#E0F2FE" stroke-width="1.1" stroke-linecap="round" opacity="0.88" /></g>
+      <g transform="rotate(0)"><path d="M 4,-3 C 14,-16 26,-13 28,-1 C 27,8 17,11 5,4 Z" fill="#0A0D14" stroke="#FFFFFF" stroke-width="1.35" stroke-linejoin="round" /></g>
+        <g transform="rotate(90)"><path d="M 4,-3 C 14,-16 26,-13 28,-1 C 27,8 17,11 5,4 Z" fill="#0A0D14" stroke="#FFFFFF" stroke-width="1.35" stroke-linejoin="round" /></g>
+        <g transform="rotate(180)"><path d="M 4,-3 C 14,-16 26,-13 28,-1 C 27,8 17,11 5,4 Z" fill="#0A0D14" stroke="#FFFFFF" stroke-width="1.35" stroke-linejoin="round" /></g>
+        <g transform="rotate(270)"><path d="M 4,-3 C 14,-16 26,-13 28,-1 C 27,8 17,11 5,4 Z" fill="#0A0D14" stroke="#FFFFFF" stroke-width="1.35" stroke-linejoin="round" /></g>
     </g>
-    <circle cx="0" cy="0" r="8.5" fill="#172030" stroke="#CBD5E1" stroke-width="1.5" />
-    <circle cx="0" cy="0" r="3.6" fill="#0D9488" filter="url(#glowDot)" />
+    <circle cx="0" cy="0" r="8.5" fill="#0A0D14" stroke="#FFFFFF" stroke-width="1.4" />
+    <circle cx="0" cy="0" r="3.4" fill="#0D9488" filter="url(#glowDot)" />
   </g>
 
   <!-- Compact 3D Fan Speed Gauge HUD (0 to 100) -->
