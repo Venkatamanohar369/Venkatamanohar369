@@ -66,6 +66,8 @@
 - **B.Tech CSE (IoT)**, ACE Engineering College, 2025-2028
 - **Diploma in ECE**, Mahaveer Institute of Science and Technology, 2022-2025
 
+---
+
 <p align="center">
   <a href="https://venkatamanohar369.github.io/">
     <picture>
