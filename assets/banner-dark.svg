@@ -1,42 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290" role="img" aria-label="Venkata Manohar Goplar - Embedded Systems and IoT Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290" role="img" aria-label="Venkata Manohar Goplar - Embedded Systems and IoT Engineer - VMG">
   <style>
     .status-dot {
       transform-box: fill-box;
       transform-origin: center;
-      animation: dotPulse 3.6s ease-in-out infinite;
+      animation: dotPulse 3.2s ease-in-out infinite;
     }
-    .trace-draw {
+    .trace-pulse {
       stroke-dasharray: 100;
       stroke-dashoffset: 0;
-      animation: traceDrawOnce 1.8s ease-out 0s 1, traceDrawLoop 10s ease-in-out 2.5s infinite;
+      animation: traceDrawOnce 2.0s ease-out 0s 1, traceShimmer 9s ease-in-out 2.8s infinite;
     }
-    /* Smooth continuous 3D impeller rotation + moving blade shadow */
-    .fan-rotor, .fan-shadow {
-      transform-origin: 0px 0px;
-      animation: fanSpin 1.1s linear infinite;
-    }
-    svg:hover .fan-rotor, svg:hover .fan-shadow {
-      animation: fanSpin 0.45s linear infinite;
+    .star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starPulse 4.5s ease-in-out infinite;
     }
     @keyframes dotPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.42; transform: scale(0.86); }
+      50% { opacity: 0.45; transform: scale(0.84); }
     }
     @keyframes traceDrawOnce {
       0% { stroke-dashoffset: 100; }
       100% { stroke-dashoffset: 0; }
     }
-    @keyframes traceDrawLoop {
-      0%, 62% { stroke-dashoffset: 0; opacity: 0.95; }
-      76% { stroke-dashoffset: 100; opacity: 0.25; }
-      94%, 100% { stroke-dashoffset: 0; opacity: 0.95; }
+    @keyframes traceShimmer {
+      0%, 60% { stroke-dashoffset: 0; opacity: 1; }
+      75% { stroke-dashoffset: 100; opacity: 0.3; }
+      92%, 100% { stroke-dashoffset: 0; opacity: 1; }
     }
-    @keyframes fanSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    @keyframes starPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(0.9); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .status-dot, .trace-draw, .fan-rotor, .fan-shadow {
+      .status-dot, .trace-pulse, .star-twinkle {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -45,340 +42,359 @@
     }
   </style>
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#080C17" />
-      <stop offset="55%" stop-color="#192536" />
-      <stop offset="100%" stop-color="#0F1324" />
-    </linearGradient>
-    <linearGradient id="accentBar" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#4E9BF5" />
-      <stop offset="100%" stop-color="#5FE3F0" />
-    </linearGradient>
-    <radialGradient id="sceneGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#5FE3F0" stop-opacity="0.22" />
-      <stop offset="65%" stop-color="#4E9BF5" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#4E9BF5" stop-opacity="0" />
+    <!-- Obsidian black interior with subtle charcoal radial depth -->
+    <radialGradient id="obsidianBg" cx="76%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#11100D" />
+      <stop offset="48%" stop-color="#050505" />
+      <stop offset="100%" stop-color="#010101" />
     </radialGradient>
-    <radialGradient id="gridMaskGrad" cx="68%" cy="50%" r="52%">
-      <stop offset="0%" stop-color="white" stop-opacity="0.6" />
-      <stop offset="100%" stop-color="white" stop-opacity="0" />
+
+    <radialGradient id="crestBg" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#141310" />
+      <stop offset="56%" stop-color="#040404" />
+      <stop offset="100%" stop-color="#010101" />
     </radialGradient>
-    <mask id="gridMask">
-      <rect width="900" height="290" fill="url(#gridMaskGrad)" />
-    </mask>
-    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="7" />
+
+    <radialGradient id="emblemAmbient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D1A964" stop-opacity="0.16" />
+      <stop offset="55%" stop-color="#C2C4C6" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Brushed metallic silver gradients (matched to DP #BEC0C3 - #C7C8CB) -->
+    <linearGradient id="silverOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4D6D9" />
+      <stop offset="28%" stop-color="#B9BCC1" />
+      <stop offset="52%" stop-color="#E7E9EC" />
+      <stop offset="78%" stop-color="#AAACB2" />
+      <stop offset="100%" stop-color="#CFD2D6" />
+    </linearGradient>
+
+    <linearGradient id="silverInner" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DFE1E4" />
+      <stop offset="45%" stop-color="#B4B7BC" />
+      <stop offset="75%" stop-color="#D2D4D8" />
+      <stop offset="100%" stop-color="#9CA0A6" />
+    </linearGradient>
+
+    <!-- Brushed champagne gold gradients (matched to DP #C9A757 / #D1A964 / #D6AD75) -->
+    <linearGradient id="goldMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C885" />
+      <stop offset="32%" stop-color="#D1A964" />
+      <stop offset="68%" stop-color="#C49A4F" />
+      <stop offset="100%" stop-color="#E0BF7A" />
+    </linearGradient>
+
+    <linearGradient id="goldSwoosh" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B88E44" />
+      <stop offset="28%" stop-color="#D1A964" />
+      <stop offset="56%" stop-color="#E9CF90" />
+      <stop offset="82%" stop-color="#D0AA63" />
+      <stop offset="100%" stop-color="#A8803B" />
+    </linearGradient>
+
+    <linearGradient id="accentBarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E5C885" />
+      <stop offset="42%" stop-color="#D1A964" />
+      <stop offset="68%" stop-color="#C4C6CA" />
+      <stop offset="100%" stop-color="#8C9096" />
+    </linearGradient>
+
+    <!-- Tapered divider gradients -->
+    <linearGradient id="ruleLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="32%" stop-color="#C6C8CC" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
+    </linearGradient>
+
+    <linearGradient id="ruleRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="68%" stop-color="#C6C8CC" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="plaqueShadow" x="-5%" y="-8%" width="110%" height="122%">
+      <feGaussianBlur stdDeviation="4" />
     </filter>
-    <filter id="chipShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="3.5" />
-    </filter>
-    <filter id="glowDot" x="-100%" y="-100%" width="300%" height="300%">
-      <feGaussianBlur stdDeviation="2.5" result="blur" />
+
+    <filter id="goldGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
+
+    <!-- Clip strictly inside the obsidian inner canvas -->
+    <clipPath id="innerClip">
+      <rect x="24" y="24" width="852" height="242" rx="8" />
+    </clipPath>
+
+    <!-- Clip strictly inside the circular crest -->
+    <clipPath id="crestClip">
+      <circle cx="708" cy="145" r="102.5" />
+    </clipPath>
   </defs>
 
-  <rect width="900" height="290" rx="14" fill="url(#bgGrad)" />
-  <rect x="0.75" y="0.75" width="898.5" height="288.5" rx="13.5" fill="none" stroke="#2A3A52" stroke-width="1.5" />
+  <!-- Subtle outer drop shadow for light-mode contrast -->
+  <rect x="2" y="4" width="896" height="284" rx="18" fill="#000000" opacity="0.0" filter="url(#plaqueShadow)" />
 
-  <g mask="url(#gridMask)" stroke="#2A3A52" stroke-width="0.9" opacity="0.55">
-    <line x1="673.83" y1="-16.2" x2="338.68" y2="177.3" />
-    <line x1="696.17" y1="-16.2" x2="1031.32" y2="177.3" />
-    <line x1="696.17" y1="-3.3" x2="361.02" y2="190.2" />
-    <line x1="673.83" y1="-3.3" x2="1008.98" y2="190.2" />
-    <line x1="718.52" y1="9.6" x2="383.36" y2="203.1" />
-    <line x1="651.48" y1="9.6" x2="986.64" y2="203.1" />
-    <line x1="740.86" y1="22.5" x2="405.71" y2="216.0" />
-    <line x1="629.14" y1="22.5" x2="964.29" y2="216.0" />
-    <line x1="763.2" y1="35.4" x2="428.05" y2="228.9" />
-    <line x1="606.8" y1="35.4" x2="941.95" y2="228.9" />
-    <line x1="785.55" y1="48.3" x2="450.39" y2="241.8" />
-    <line x1="584.45" y1="48.3" x2="919.61" y2="241.8" />
-    <line x1="807.89" y1="61.2" x2="472.74" y2="254.7" />
-    <line x1="562.11" y1="61.2" x2="897.26" y2="254.7" />
-    <line x1="830.23" y1="74.1" x2="495.08" y2="267.6" />
-    <line x1="539.77" y1="74.1" x2="874.92" y2="267.6" />
-    <line x1="852.58" y1="87.0" x2="517.42" y2="280.5" />
-    <line x1="517.42" y1="87.0" x2="852.58" y2="280.5" />
-    <line x1="874.92" y1="99.9" x2="539.77" y2="293.4" />
-    <line x1="495.08" y1="99.9" x2="830.23" y2="293.4" />
-    <line x1="897.26" y1="112.8" x2="562.11" y2="306.3" />
-    <line x1="472.74" y1="112.8" x2="807.89" y2="306.3" />
-    <line x1="919.61" y1="125.7" x2="584.45" y2="319.2" />
-    <line x1="450.39" y1="125.7" x2="785.55" y2="319.2" />
-    <line x1="941.95" y1="138.6" x2="606.8" y2="332.1" />
-    <line x1="428.05" y1="138.6" x2="763.2" y2="332.1" />
-    <line x1="964.29" y1="151.5" x2="629.14" y2="345.0" />
-    <line x1="405.71" y1="151.5" x2="740.86" y2="345.0" />
-    <line x1="986.64" y1="164.4" x2="651.48" y2="357.9" />
-    <line x1="383.36" y1="164.4" x2="718.52" y2="357.9" />
-    <line x1="1008.98" y1="177.3" x2="673.83" y2="370.8" />
-    <line x1="361.02" y1="177.3" x2="696.17" y2="370.8" />
-    <line x1="1031.32" y1="190.2" x2="696.17" y2="383.7" />
-    <line x1="338.68" y1="190.2" x2="673.83" y2="383.7" />
-    <line x1="1053.67" y1="203.1" x2="718.52" y2="396.6" />
-    <line x1="316.33" y1="203.1" x2="651.48" y2="396.6" />
+  <!-- Matte charcoal outer frame (matches DP #181818 outer background) -->
+  <rect x="0.75" y="0.75" width="898.5" height="288.5" rx="18" fill="#151515" stroke="#2C2C2E" stroke-width="1.5" />
+
+  <!-- Triple concentric bezel: Thick Brushed Silver -> Black Gap -> Crisp Silver -> Gold Frame -->
+  <rect x="8.5" y="8.5" width="883" height="273" rx="13.5" fill="#010101" stroke="url(#silverOuter)" stroke-width="6.4" />
+  <rect x="16.5" y="16.5" width="867" height="257" rx="10" fill="none" stroke="url(#silverInner)" stroke-width="2.8" />
+  <rect x="22.8" y="22.8" width="854.4" height="244.4" rx="7.5" fill="url(#obsidianBg)" stroke="url(#goldMain)" stroke-width="2.6" />
+
+  <!-- Crisp inner specular edge highlight -->
+  <rect x="25.5" y="25.5" width="849" height="239" rx="6" fill="none" stroke="#3E3E42" stroke-width="0.6" opacity="0.55" />
+
+  <!-- Clipped interior decorative PCB accents -->
+  <g clip-path="url(#innerClip)">
+    <!-- Soft radial warm ambient glow behind circular crest -->
+    <circle cx="708" cy="145" r="168" fill="url(#emblemAmbient)" />
+
+    <!-- Clean architectural PCB corner & bridge traces (zero overlaps with text/bars/brackets) -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Connecting bridge traces sweeping cleanly from mid-left corridor toward the crest -->
+      <path d="M 528 114 L 566 114 L 584 96 L 598 96" stroke="#C6C8CC" stroke-width="1.5" opacity="0.56" />
+      <circle cx="528" cy="114" r="2.6" fill="#C6C8CC" opacity="0.68" />
+      <path d="M 512 132 L 552 132 L 568 116 L 592 116" stroke="#D1A964" stroke-width="1.65" opacity="0.78" />
+      <circle cx="512" cy="132" r="2.7" fill="#D1A964" opacity="0.85" />
+      <path d="M 524 150 L 560 150 L 576 166 L 592 166" stroke="#C6C8CC" stroke-width="1.45" opacity="0.52" />
+      <circle cx="524" cy="150" r="2.5" fill="#C6C8CC" opacity="0.65" />
+      <path d="M 542 168 L 558 168 L 576 186 L 596 186" stroke="#D1A964" stroke-width="1.5" opacity="0.7" />
+      <circle cx="542" cy="168" r="2.5" fill="#D1A964" opacity="0.78" />
+
+      <!-- Symmetric right edge breakout traces radiating cleanly from the crest to right border -->
+      <path d="M 818 96 L 832 96 L 850 114 L 876 114" stroke="#C6C8CC" stroke-width="1.5" opacity="0.56" />
+      <circle cx="850" cy="114" r="2.3" fill="#C6C8CC" opacity="0.68" />
+      <path d="M 824 116 L 846 116 L 862 132 L 876 132" stroke="#D1A964" stroke-width="1.65" opacity="0.78" />
+      <circle cx="846" cy="116" r="2.3" fill="#D1A964" opacity="0.85" />
+      <path d="M 822 150 L 844 150 L 860 166 L 876 166" stroke="#C6C8CC" stroke-width="1.45" opacity="0.52" />
+      <path d="M 816 172 L 834 172 L 850 188 L 876 188" stroke="#D1A964" stroke-width="1.5" opacity="0.7" />
+      <circle cx="834" cy="172" r="2.3" fill="#D1A964" opacity="0.78" />
+
+      <!-- Subtle top/bottom right framing traces (strictly outside crest & brackets) -->
+      <path d="M 800 34 L 822 34 L 836 48 L 856 48" stroke="#C6C8CC" stroke-width="1.2" opacity="0.44" />
+      <circle cx="800" cy="34" r="2.2" fill="#C6C8CC" opacity="0.56" />
+      <path d="M 800 256 L 822 256 L 836 242 L 856 242" stroke="#D1A964" stroke-width="1.25" opacity="0.56" />
+      <circle cx="800" cy="256" r="2.2" fill="#D1A964" opacity="0.68" />
+
+      <!-- Clean bottom-center gold/silver micro trace accent starting well right of left bar -->
+      <path d="M 464 256 L 520 256 L 534 242 L 568 242" stroke="#D1A964" stroke-width="1.2" opacity="0.45" />
+      <circle cx="464" cy="256" r="2.0" fill="#D1A964" opacity="0.58" />
+    </g>
+
+    <!-- Corner metallic gold L-brackets inside the inner bezel -->
+    <g fill="none" stroke="url(#goldMain)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+      <path d="M 33 50 L 33 33 L 50 33" />
+      <path d="M 850 33 L 867 33 L 867 50" />
+      <path d="M 33 240 L 33 257 L 50 257" />
+      <path d="M 850 257 L 867 257 L 867 240" />
+    </g>
+
+    <!-- Subtle hairline white/silver accent ticks at top-center & bottom-center framing -->
+    <line x1="200" y1="26" x2="540" y2="26" stroke="#FFFFFF" stroke-width="0.7" opacity="0.22" />
+    <line x1="200" y1="264" x2="540" y2="264" stroke="#FFFFFF" stroke-width="0.7" opacity="0.22" />
   </g>
-  <ellipse cx="685.0" cy="159.0" rx="205" ry="125" fill="url(#sceneGlow)" />
-  <polygon points="685.0,90.23 841.4,180.53 685.0,270.82 528.6,180.53" fill="#080C17" opacity="0.35" filter="url(#softBlur)" />
-<g>
-  <polygon points="528.6,164.83 685.0,255.13 685.0,263.3 528.6,173.0" fill="#091B29" stroke="#1E4E68" stroke-width="1.0" stroke-linejoin="round" />
-  <polygon points="841.4,164.83 685.0,255.13 685.0,263.3 841.4,173.0" fill="#06131E" stroke="#1E4E68" stroke-width="1.0" stroke-linejoin="round" />
-  <polygon points="685.0,74.53 841.4,164.83 685.0,255.13 528.6,164.83" fill="#0F2B3C" stroke="#1E4E68" stroke-width="1.0" stroke-linejoin="round" />
-</g>
-  <polygon points="685.0,81.84 828.37,164.62 685.0,247.39 541.63,164.62" fill="none" stroke="#1E4E68" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.85" />
-  <ellipse cx="685.0" cy="89.36" rx="6.5" ry="3.8" fill="#F5B041" opacity="0.9" />
-  <ellipse cx="685.0" cy="89.36" rx="3.0" ry="1.8" fill="#0F2B3C" />
-  <ellipse cx="815.34" cy="164.62" rx="6.5" ry="3.8" fill="#F5B041" opacity="0.9" />
-  <ellipse cx="815.34" cy="164.62" rx="3.0" ry="1.8" fill="#0F2B3C" />
-  <ellipse cx="685.0" cy="239.87" rx="6.5" ry="3.8" fill="#F5B041" opacity="0.9" />
-  <ellipse cx="685.0" cy="239.87" rx="3.0" ry="1.8" fill="#0F2B3C" />
-  <ellipse cx="554.66" cy="164.62" rx="6.5" ry="3.8" fill="#F5B041" opacity="0.9" />
-  <ellipse cx="554.66" cy="164.62" rx="3.0" ry="1.8" fill="#0F2B3C" />
-  <path d="M 671.97 139.78 L 653.35 129.03 L 653.35 118.28 L 675.69 105.38" fill="none" stroke="#5FE3F0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" />
-  <path class="trace-draw" pathLength="100" d="M 671.97 139.78 L 653.35 129.03 L 653.35 118.28 L 675.69 105.38" fill="none" stroke="#5FE3F0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-  <ellipse cx="675.69" cy="105.38" rx="3.3" ry="2.0" fill="#5FE3F0" />
-  <path d="M 642.18 172.03 L 623.56 182.78 L 601.21 182.78 L 578.87 169.88" fill="none" stroke="#4E9BF5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" />
-  <path class="trace-draw" pathLength="100" d="M 642.18 172.03 L 623.56 182.78 L 601.21 182.78 L 578.87 169.88" fill="none" stroke="#4E9BF5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-  <ellipse cx="578.87" cy="169.88" rx="3.3" ry="2.0" fill="#4E9BF5" />
-  <path d="M 701.76 187.08 L 720.38 197.83 L 720.38 210.73 L 696.17 224.71" fill="none" stroke="#5FE3F0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" />
-  <path class="trace-draw" pathLength="100" d="M 701.76 187.08 L 720.38 197.83 L 720.38 210.73 L 696.17 224.71" fill="none" stroke="#5FE3F0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-  <ellipse cx="696.17" cy="224.71" rx="3.3" ry="2.0" fill="#5FE3F0" />
-  <path d="M 724.1 154.83 L 742.72 144.08 L 768.79 144.08 L 792.99 158.06" fill="none" stroke="#4E9BF5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" />
-  <path class="trace-draw" pathLength="100" d="M 724.1 154.83 L 742.72 144.08 L 768.79 144.08 L 792.99 158.06" fill="none" stroke="#4E9BF5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-  <ellipse cx="792.99" cy="158.06" rx="3.3" ry="2.0" fill="#4E9BF5" />
-  <path d="M 649.62 152.68 L 627.28 139.78 L 604.94 139.78" fill="none" stroke="#164E63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
-  <ellipse cx="604.94" cy="139.78" rx="3.3" ry="2.0" fill="#164E63" />
-  <path d="M 722.24 175.26 L 744.58 188.16 L 766.93 188.16" fill="none" stroke="#164E63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
-  <ellipse cx="766.93" cy="188.16" rx="3.3" ry="2.0" fill="#164E63" />
-  <polygon points="685.0,129.14 749.24,166.23 685.0,203.31 620.76,166.23" fill="#080C17" opacity="0.52" filter="url(#chipShadow)" />
-<g>
-  <polygon points="668.06,134.19 674.01,137.63 674.01,140.64 668.06,137.2" fill="#A3AEBB" />
-  <polygon points="678.11,135.27 674.01,137.63 674.01,140.64 678.11,138.28" fill="#7C8792" />
-  <polygon points="672.15,131.83 678.11,135.27 674.01,137.63 668.06,134.19" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="691.89,135.27 695.99,137.63 695.99,140.64 691.89,138.28" fill="#A3AEBB" />
-  <polygon points="701.94,134.19 695.99,137.63 695.99,140.64 701.94,137.2" fill="#7C8792" />
-  <polygon points="697.85,131.83 701.94,134.19 695.99,137.63 691.89,135.27" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="658.75,139.57 664.7,143.01 664.7,146.02 658.75,142.58" fill="#A3AEBB" />
-  <polygon points="668.8,140.64 664.7,143.01 664.7,146.02 668.8,143.65" fill="#7C8792" />
-  <polygon points="662.84,137.2 668.8,140.64 664.7,143.01 658.75,139.57" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="701.2,140.64 705.3,143.01 705.3,146.02 701.2,143.65" fill="#A3AEBB" />
-  <polygon points="711.25,139.57 705.3,143.01 705.3,146.02 711.25,142.58" fill="#7C8792" />
-  <polygon points="707.16,137.2 711.25,139.57 705.3,143.01 701.2,140.64" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="649.44,144.94 655.39,148.38 655.39,151.39 649.44,147.95" fill="#A3AEBB" />
-  <polygon points="659.49,146.02 655.39,148.38 655.39,151.39 659.49,149.03" fill="#7C8792" />
-  <polygon points="653.53,142.58 659.49,146.02 655.39,148.38 649.44,144.94" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="710.51,146.02 714.61,148.38 714.61,151.39 710.51,149.03" fill="#A3AEBB" />
-  <polygon points="720.56,144.94 714.61,148.38 714.61,151.39 720.56,147.95" fill="#7C8792" />
-  <polygon points="716.47,142.58 720.56,144.94 714.61,148.38 710.51,146.02" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="640.13,150.32 646.09,153.76 646.09,156.77 640.13,153.33" fill="#A3AEBB" />
-  <polygon points="650.18,151.39 646.09,153.76 646.09,156.77 650.18,154.4" fill="#7C8792" />
-  <polygon points="644.22,147.95 650.18,151.39 646.09,153.76 640.13,150.32" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="719.82,151.39 723.91,153.76 723.91,156.77 719.82,154.4" fill="#A3AEBB" />
-  <polygon points="729.87,150.32 723.91,153.76 723.91,156.77 729.87,153.33" fill="#7C8792" />
-  <polygon points="725.78,147.95 729.87,150.32 723.91,153.76 719.82,151.39" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="630.82,155.69 636.78,159.13 636.78,162.14 630.82,158.7" fill="#A3AEBB" />
-  <polygon points="640.87,156.77 636.78,159.13 636.78,162.14 640.87,159.78" fill="#7C8792" />
-  <polygon points="634.91,153.33 640.87,156.77 636.78,159.13 630.82,155.69" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="729.13,156.77 733.22,159.13 733.22,162.14 729.13,159.78" fill="#A3AEBB" />
-  <polygon points="739.18,155.69 733.22,159.13 733.22,162.14 739.18,158.7" fill="#7C8792" />
-  <polygon points="735.09,153.33 739.18,155.69 733.22,159.13 729.13,156.77" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="631.0,154.94 685.0,186.12 685.0,196.01 631.0,164.83" fill="#0F172A" stroke="#334155" stroke-width="0.9" stroke-linejoin="round" />
-  <polygon points="739.0,154.94 685.0,186.12 685.0,196.01 739.0,164.83" fill="#080C17" stroke="#334155" stroke-width="0.9" stroke-linejoin="round" />
-  <polygon points="685.0,123.76 739.0,154.94 685.0,186.12 631.0,154.94" fill="#1E293B" stroke="#334155" stroke-width="0.9" stroke-linejoin="round" />
-</g>
-<g>
-  <polygon points="726.89,168.16 732.85,171.6 732.85,174.61 726.89,171.17" fill="#A3AEBB" />
-  <polygon points="736.95,169.24 732.85,171.6 732.85,174.61 736.95,172.25" fill="#7C8792" />
-  <polygon points="730.99,165.8 736.95,169.24 732.85,171.6 726.89,168.16" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="633.05,169.24 637.15,171.6 637.15,174.61 633.05,172.25" fill="#A3AEBB" />
-  <polygon points="643.11,168.16 637.15,171.6 637.15,174.61 643.11,171.17" fill="#7C8792" />
-  <polygon points="639.01,165.8 643.11,168.16 637.15,171.6 633.05,169.24" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="717.58,173.54 723.54,176.98 723.54,179.99 717.58,176.55" fill="#A3AEBB" />
-  <polygon points="727.64,174.61 723.54,176.98 723.54,179.99 727.64,177.62" fill="#7C8792" />
-  <polygon points="721.68,171.17 727.64,174.61 723.54,176.98 717.58,173.54" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="642.36,174.61 646.46,176.98 646.46,179.99 642.36,177.62" fill="#A3AEBB" />
-  <polygon points="652.42,173.54 646.46,176.98 646.46,179.99 652.42,176.55" fill="#7C8792" />
-  <polygon points="648.32,171.17 652.42,173.54 646.46,176.98 642.36,174.61" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="708.27,178.91 714.23,182.35 714.23,185.36 708.27,181.92" fill="#A3AEBB" />
-  <polygon points="718.33,179.99 714.23,182.35 714.23,185.36 718.33,183.0" fill="#7C8792" />
-  <polygon points="712.37,176.55 718.33,179.99 714.23,182.35 708.27,178.91" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="651.67,179.99 655.77,182.35 655.77,185.36 651.67,183.0" fill="#A3AEBB" />
-  <polygon points="661.73,178.91 655.77,182.35 655.77,185.36 661.73,181.92" fill="#7C8792" />
-  <polygon points="657.63,176.55 661.73,178.91 655.77,182.35 651.67,179.99" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="698.96,184.29 704.92,187.73 704.92,190.74 698.96,187.3" fill="#A3AEBB" />
-  <polygon points="709.02,185.36 704.92,187.73 704.92,190.74 709.02,188.37" fill="#7C8792" />
-  <polygon points="703.06,181.92 709.02,185.36 704.92,187.73 698.96,184.29" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="660.98,185.36 665.08,187.73 665.08,190.74 660.98,188.37" fill="#A3AEBB" />
-  <polygon points="671.04,184.29 665.08,187.73 665.08,190.74 671.04,187.3" fill="#7C8792" />
-  <polygon points="666.94,181.92 671.04,184.29 665.08,187.73 660.98,185.36" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="689.65,189.66 695.61,193.1 695.61,196.11 689.65,192.67" fill="#A3AEBB" />
-  <polygon points="699.71,190.74 695.61,193.1 695.61,196.11 699.71,193.75" fill="#7C8792" />
-  <polygon points="693.75,187.3 699.71,190.74 695.61,193.1 689.65,189.66" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="670.29,190.74 674.39,193.1 674.39,196.11 670.29,193.75" fill="#A3AEBB" />
-  <polygon points="680.35,189.66 674.39,193.1 674.39,196.11 680.35,192.67" fill="#7C8792" />
-  <polygon points="676.25,187.3 680.35,189.66 674.39,193.1 670.29,190.74" fill="#C4CACD" />
-</g>
-<g>
-  <polygon points="679.41,125.06 725.59,151.72 725.59,158.16 679.41,131.5" fill="#334155" />
-  <polygon points="729.69,149.35 725.59,151.72 725.59,158.16 729.69,155.8" fill="#1E293B" />
-  <polygon points="683.51,122.69 729.69,149.35 725.59,151.72 679.41,125.06" fill="#64748B" />
-</g>
-<g>
-  <polygon points="671.59,129.57 717.77,156.23 717.77,162.68 671.59,136.02" fill="#334155" />
-  <polygon points="721.87,153.87 717.77,156.23 717.77,162.68 721.87,160.31" fill="#1E293B" />
-  <polygon points="675.69,127.21 721.87,153.87 717.77,156.23 671.59,129.57" fill="#64748B" />
-</g>
-<g>
-  <polygon points="663.77,134.09 709.95,160.75 709.95,167.19 663.77,140.53" fill="#334155" />
-  <polygon points="714.05,158.38 709.95,160.75 709.95,167.19 714.05,164.83" fill="#1E293B" />
-  <polygon points="667.87,131.72 714.05,158.38 709.95,160.75 663.77,134.09" fill="#64748B" />
-</g>
-<g>
-  <polygon points="655.95,138.6 702.13,165.26 702.13,171.71 655.95,145.05" fill="#334155" />
-  <polygon points="706.23,162.9 702.13,165.26 702.13,171.71 706.23,169.34" fill="#1E293B" />
-  <polygon points="660.05,136.24 706.23,162.9 702.13,165.26 655.95,138.6" fill="#64748B" />
-</g>
-<g>
-  <polygon points="648.13,143.12 694.31,169.78 694.31,176.22 648.13,149.56" fill="#334155" />
-  <polygon points="698.41,167.41 694.31,169.78 694.31,176.22 698.41,173.86" fill="#1E293B" />
-  <polygon points="652.23,140.75 698.41,167.41 694.31,169.78 648.13,143.12" fill="#64748B" />
-</g>
-<g>
-  <polygon points="640.31,147.63 686.49,174.29 686.49,180.74 640.31,154.08" fill="#334155" />
-  <polygon points="690.59,171.93 686.49,174.29 686.49,180.74 690.59,178.38" fill="#1E293B" />
-  <polygon points="644.41,145.27 690.59,171.93 686.49,174.29 640.31,147.63" fill="#64748B" />
-</g>
-<g>
-  <polygon points="735.75,138.61 735.4,139.48 735.4,149.8 735.75,148.93" fill="#090D16" stroke="#090D16" stroke-width="0.4" />
-  <polygon points="735.4,139.48 734.74,140.27 734.74,150.59 735.4,149.8" fill="#090D16" stroke="#090D16" stroke-width="0.4" />
-  <polygon points="734.74,140.27 733.78,140.96 733.78,151.28 734.74,150.59" fill="#090D16" stroke="#090D16" stroke-width="0.4" />
-  <polygon points="733.78,140.96 689.84,166.33 689.84,176.66 733.78,151.28" fill="#090D16" stroke="#090D16" stroke-width="0.4" />
-  <polygon points="689.84,166.33 688.64,166.89 688.64,177.21 689.84,176.66" fill="#090D16" stroke="#090D16" stroke-width="0.4" />
-  <polygon points="688.64,166.89 687.26,167.27 687.26,177.59 688.64,177.21" fill="#090D16" stroke="#090D16" stroke-width="0.4" />
-  <polygon points="687.26,167.27 685.77,167.47 685.77,177.79 687.26,177.59" fill="#090D16" stroke="#090D16" stroke-width="0.4" />
-  <polygon points="685.77,167.47 684.23,167.47 684.23,177.79 685.77,177.79" fill="#111824" stroke="#111824" stroke-width="0.4" />
-  <polygon points="684.23,167.47 682.74,167.27 682.74,177.59 684.23,177.79" fill="#111824" stroke="#111824" stroke-width="0.4" />
-  <polygon points="682.74,167.27 681.36,166.89 681.36,177.21 682.74,177.59" fill="#111824" stroke="#111824" stroke-width="0.4" />
-  <polygon points="681.36,166.89 680.16,166.33 680.16,176.66 681.36,177.21" fill="#111824" stroke="#111824" stroke-width="0.4" />
-  <polygon points="680.16,166.33 636.22,140.96 636.22,151.28 680.16,176.66" fill="#111824" stroke="#111824" stroke-width="0.4" />
-  <polygon points="636.22,140.96 635.26,140.27 635.26,150.59 636.22,151.28" fill="#111824" stroke="#111824" stroke-width="0.4" />
-  <polygon points="635.26,140.27 634.6,139.48 634.6,149.8 635.26,150.59" fill="#111824" stroke="#111824" stroke-width="0.4" />
-  <polygon points="634.6,139.48 634.25,138.61 634.25,148.93 634.6,149.8" fill="#111824" stroke="#111824" stroke-width="0.4" />
-  <polygon points="733.78,135.38 734.74,136.07 735.4,136.86 735.75,137.73 735.75,138.61 735.4,139.48 734.74,140.27 733.78,140.96 689.84,166.33 688.64,166.89 687.26,167.27 685.77,167.47 684.23,167.47 682.74,167.27 681.36,166.89 680.16,166.33 636.22,140.96 635.26,140.27 634.6,139.48 634.25,138.61 634.25,137.73 634.6,136.86 635.26,136.07 636.22,135.38 680.16,110.0 681.36,109.45 682.74,109.07 684.23,108.87 685.77,108.87 687.26,109.07 688.64,109.45 689.84,110.0" fill="#202A3A" stroke="#475569" stroke-width="0.95" stroke-linejoin="round" />
-</g>
-<g>
-  <polygon points="675.32,111.72 685.0,117.31 685.0,119.68 675.32,114.09" fill="#0C0F14" stroke="#334155" stroke-width="0.7" stroke-linejoin="round" />
-  <polygon points="694.68,111.72 685.0,117.31 685.0,119.68 694.68,114.09" fill="#07090D" stroke="#334155" stroke-width="0.7" stroke-linejoin="round" />
-  <polygon points="685.0,106.13 694.68,111.72 685.0,117.31 675.32,111.72" fill="#161B24" stroke="#334155" stroke-width="0.7" stroke-linejoin="round" />
-</g>
-  <ellipse cx="685.0" cy="111.51" rx="4.2" ry="2.4" fill="#05070B" stroke="#334155" stroke-width="0.7" />
-<g>
-  <polygon points="719.26,137.09 728.94,142.69 728.94,145.05 719.26,139.46" fill="#0C0F14" stroke="#334155" stroke-width="0.7" stroke-linejoin="round" />
-  <polygon points="738.62,137.09 728.94,142.69 728.94,145.05 738.62,139.46" fill="#07090D" stroke="#334155" stroke-width="0.7" stroke-linejoin="round" />
-  <polygon points="728.94,131.5 738.62,137.09 728.94,142.69 719.26,137.09" fill="#161B24" stroke="#334155" stroke-width="0.7" stroke-linejoin="round" />
-</g>
-  <ellipse cx="728.94" cy="136.88" rx="4.2" ry="2.4" fill="#05070B" stroke="#334155" stroke-width="0.7" />
-<g>
-  <polygon points="631.38,137.09 641.06,142.69 641.06,145.05 631.38,139.46" fill="#0C0F14" stroke="#334155" stroke-width="0.7" stroke-linejoin="round" />
-  <polygon points="650.74,137.09 641.06,142.69 641.06,145.05 650.74,139.46" fill="#07090D" stroke="#334155" stroke-width="0.7" stroke-linejoin="round" />
-  <polygon points="641.06,131.5 650.74,137.09 641.06,142.69 631.38,137.09" fill="#161B24" stroke="#334155" stroke-width="0.7" stroke-linejoin="round" />
-</g>
-  <ellipse cx="641.06" cy="136.88" rx="4.2" ry="2.4" fill="#05070B" stroke="#334155" stroke-width="0.7" />
-<g>
-  <polygon points="675.32,162.47 685.0,168.06 685.0,170.42 675.32,164.83" fill="#0C0F14" stroke="#334155" stroke-width="0.7" stroke-linejoin="round" />
-  <polygon points="694.68,162.47 685.0,168.06 685.0,170.42 694.68,164.83" fill="#07090D" stroke="#334155" stroke-width="0.7" stroke-linejoin="round" />
-  <polygon points="685.0,156.88 694.68,162.47 685.0,168.06 675.32,162.47" fill="#161B24" stroke="#334155" stroke-width="0.7" stroke-linejoin="round" />
-</g>
-  <ellipse cx="685.0" cy="162.25" rx="4.2" ry="2.4" fill="#05070B" stroke="#334155" stroke-width="0.7" />
-  <ellipse cx="685.0" cy="138.17" rx="37.5" ry="21.65" fill="#334155" stroke="#475569" stroke-width="0.9" />
-  <ellipse cx="685.0" cy="139.77" rx="35.0" ry="20.21" fill="#0E1520" stroke="#334155" stroke-width="0.7" />
-  <ellipse cx="685.0" cy="141.77" rx="32.4" ry="18.71" fill="#05080F" />
-  <g transform="translate(685.0, 142.57) scale(1, 0.57735)">
-    <g transform="rotate(22)"><path d="M 9,-2.5 L 15,-6 L 17,-4 L 22,-8 L 24,-6 L 31,-11 L 32,-6 L 10,3.5 Z" fill="#1E293B" stroke="#475569" stroke-width="0.7" stroke-linejoin="round" /></g>
-      <g transform="rotate(112)"><path d="M 9,-2.5 L 15,-6 L 17,-4 L 22,-8 L 24,-6 L 31,-11 L 32,-6 L 10,3.5 Z" fill="#1E293B" stroke="#475569" stroke-width="0.7" stroke-linejoin="round" /></g>
-      <g transform="rotate(202)"><path d="M 9,-2.5 L 15,-6 L 17,-4 L 22,-8 L 24,-6 L 31,-11 L 32,-6 L 10,3.5 Z" fill="#1E293B" stroke="#475569" stroke-width="0.7" stroke-linejoin="round" /></g>
-      <g transform="rotate(292)"><path d="M 9,-2.5 L 15,-6 L 17,-4 L 22,-8 L 24,-6 L 31,-11 L 32,-6 L 10,3.5 Z" fill="#1E293B" stroke="#475569" stroke-width="0.7" stroke-linejoin="round" /></g>
+
+  <!-- ==================== LEFT ZONE: IDENTITY & TYPOGRAPHY ==================== -->
+  <!-- Left vertical gold-to-silver accent bar -->
+  <rect x="46" y="48" width="5.5" height="196" rx="2.75" fill="url(#accentBarGrad)" />
+
+  <!-- Eyebrow pill -->
+  <rect x="68" y="48" width="224" height="27" rx="13.5" fill="#181714" stroke="url(#silverInner)" stroke-width="1.2" />
+  <circle cx="84" cy="61.5" r="3.8" fill="#D1A964" />
+  <text x="96" y="65.8" fill="#ECEEF0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" letter-spacing="1.25">EMBEDDED · IIOT · EDGE AI</text>
+
+  <!-- Bold Pure White Serif Display Name (mirrors DP serif typography) -->
+  <text x="68" y="114" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="35" font-weight="700" letter-spacing="-0.4">Venkata Manohar Goplar</text>
+
+  <!-- Role & Location in crisp metallic silver -->
+  <text x="68" y="144" fill="#D6D8DC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500">Embedded Systems &amp; IoT Engineer · Hyderabad</text>
+
+  <!-- Core Domains line -->
+  <text x="68" y="169" fill="#9A9DA2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="400" letter-spacing="0.2">Firmware · IIoT Telemetry · Edge AI · Hardware</text>
+
+  <!-- DP-signature tapered horizontal rule with central 4-point diamond star -->
+  <g>
+    <polygon points="68,187.5 268,186.3 268,188.7" fill="url(#ruleLeft)" />
+    <polygon points="298,186.3 498,187.5 298,188.7" fill="url(#ruleRight)" />
+    <path class="star-twinkle" d="M 283 179.5 L 285.3 185.2 L 291.0 187.5 L 285.3 189.8 L 283 195.5 L 280.7 189.8 L 275.0 187.5 L 280.7 185.2 Z" fill="#FFFFFF" />
   </g>
-  <g transform="translate(685.0, 141.67) scale(1, 0.57735)">
-    <g class="fan-shadow">
-      <path transform="rotate(0.0)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.65" />
-        <path transform="rotate(51.43)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.65" />
-        <path transform="rotate(102.86)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.65" />
-        <path transform="rotate(154.29)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.65" />
-        <path transform="rotate(205.71)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.65" />
-        <path transform="rotate(257.14)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.65" />
-        <path transform="rotate(308.57)" d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#020306" opacity="0.65" />
+
+  <!-- Availability status pill with brushed gold border & pulsing gold dot -->
+  <rect x="68" y="210" width="308" height="35" rx="9.5" fill="#D1A964" opacity="0.16" />
+  <rect x="68" y="207" width="308" height="35" rx="9.5" fill="#17140E" stroke="url(#goldMain)" stroke-width="1.6" />
+  <circle class="status-dot" cx="86" cy="224.5" r="4.5" fill="#E5C885" filter="url(#goldGlow)" />
+  <text x="100" y="229" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Open to Embedded, Firmware &amp; IIoT Roles</text>
+
+  <!-- Tight balanced monogram sign-off beside status pill -->
+  <g transform="translate(0, 0)">
+    <path d="M 402 219.5 L 403.6 223.1 L 407.2 224.7 L 403.6 226.3 L 402 229.9 L 400.4 226.3 L 396.8 224.7 L 400.4 223.1 Z" fill="#D1A964" />
+    <text x="415" y="229" fill="#D6D8DC" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-weight="700" letter-spacing="2.2">VMG</text>
+    <rect x="462" y="224" width="31" height="1.35" rx="0.65" fill="#D1A964" opacity="0.88" />
+    <circle cx="496" cy="224.7" r="2.2" fill="#D1A964" />
+  </g>
+
+  <!-- ==================== RIGHT ZONE: FAITHFUL DP CREST EMBLEM ==================== -->
+  <!-- Subtle dark obsidian outer ring separating crest from canvas traces -->
+  <circle cx="708" cy="145" r="118.5" fill="#010101" />
+
+  <!-- Concentric double silver rings + thin inner gold ring (exact DP rim) -->
+  <circle cx="708" cy="145" r="113.5" fill="#010101" stroke="url(#silverOuter)" stroke-width="5.2" />
+  <circle cx="708" cy="145" r="107.2" fill="none" stroke="url(#silverInner)" stroke-width="2.2" />
+  <circle cx="708" cy="145" r="102.5" fill="url(#crestBg)" stroke="url(#goldMain)" stroke-width="2.0" />
+
+  <g clip-path="url(#crestClip)">
+    <!-- Subtle inner metallic warm sheen -->
+    <circle cx="708" cy="127" r="76" fill="url(#emblemAmbient)" />
+
+    <!-- Top PCB traces connected seamlessly to the </> chip left/right pins (4 each) -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left upper traces (pinned directly to chip edge x=695.5 at y=64.8, 69.8, 74.8, 79.5) -->
+      <path d="M 690.5 64.8 L 664 64.8 L 654 74.8 L 624 74.8 L 610 88.8" stroke="#C8CACF" stroke-width="1.8" />
+      <circle cx="660" cy="64.8" r="2.3" fill="#C8CACF" />
+      <path d="M 690.5 69.8 L 667 69.8 L 656 80.8 L 632 80.8 L 618 94.8" stroke="#D1A964" stroke-width="1.7" />
+      <circle cx="632" cy="80.8" r="2.4" fill="#D1A964" />
+      <path d="M 690.5 74.8 L 671 74.8 L 660 85.8 L 642 85.8 L 625 102.8" stroke="#C8CACF" stroke-width="1.65" />
+      <path d="M 690.5 79.5 L 676 79.5 L 666 89.5 L 654 89.5 L 646 97.5" stroke="#C8CACF" stroke-width="1.55" />
+      <circle cx="646" cy="97.5" r="2.4" fill="#C8CACF" />
+
+      <!-- Animated left gold pulse trace -->
+      <path class="trace-pulse" pathLength="100" d="M 690.5 69.8 L 667 69.8 L 656 80.8 L 632 80.8 L 618 94.8" stroke="#F4DF9F" stroke-width="1.65" />
+
+      <!-- Right upper traces (exact mirror symmetry pinned to chip edge x=725.5) -->
+      <path d="M 725.5 64.8 L 752 64.8 L 762 74.8 L 792 74.8 L 806 88.8" stroke="#C8CACF" stroke-width="1.8" />
+      <circle cx="756" cy="64.8" r="2.3" fill="#C8CACF" />
+      <path d="M 725.5 69.8 L 749 69.8 L 760 80.8 L 784 80.8 L 798 94.8" stroke="#D1A964" stroke-width="1.7" />
+      <circle cx="784" cy="80.8" r="2.4" fill="#D1A964" />
+      <path d="M 725.5 74.8 L 745 74.8 L 756 85.8 L 774 85.8 L 791 102.8" stroke="#C8CACF" stroke-width="1.65" />
+      <path d="M 725.5 79.5 L 740 79.5 L 750 89.5 L 762 89.5 L 770 97.5" stroke="#C8CACF" stroke-width="1.55" />
+      <circle cx="770" cy="97.5" r="2.4" fill="#C8CACF" />
+
+      <!-- Animated right gold pulse trace -->
+      <path class="trace-pulse" pathLength="100" d="M 725.5 69.8 L 749 69.8 L 760 80.8 L 784 80.8 L 798 94.8" stroke="#F4DF9F" stroke-width="1.65" />
+
+      <!-- Left flank traces beside VMG -->
+      <path d="M 605 122 L 620 122 L 630 132" stroke="#D1A964" stroke-width="1.75" />
+      <circle cx="630" cy="132" r="2.4" fill="#D1A964" />
+      <path d="M 604 134 L 622 134 L 632 144" stroke="#C8CACF" stroke-width="1.6" />
+      <circle cx="632" cy="144" r="2.2" fill="#C8CACF" />
+      <path d="M 606 146 L 619 146 L 629 156" stroke="#C8CACF" stroke-width="1.55" />
+      <circle cx="629" cy="156" r="2.2" fill="#C8CACF" />
+      <path d="M 611 158 L 622 158 L 633 169" stroke="#C8CACF" stroke-width="1.5" />
+      <circle cx="633" cy="169" r="2.1" fill="#C8CACF" />
+
+      <!-- Right flank traces beside VMG -->
+      <path d="M 811 122 L 796 122 L 786 132" stroke="#D1A964" stroke-width="1.75" />
+      <circle cx="786" cy="132" r="2.4" fill="#D1A964" />
+      <path d="M 812 134 L 794 134 L 784 144" stroke="#C8CACF" stroke-width="1.6" />
+      <circle cx="784" cy="144" r="2.2" fill="#C8CACF" />
+      <path d="M 810 146 L 797 146 L 787 156" stroke="#C8CACF" stroke-width="1.55" />
+      <circle cx="787" cy="156" r="2.2" fill="#C8CACF" />
+      <path d="M 805 158 L 794 158 L 783 169" stroke="#D1A964" stroke-width="1.55" />
+      <circle cx="783" cy="169" r="2.2" fill="#D1A964" />
+    </g>
+
+    <!-- Top Microchip Icon with </> inside (gold bezel, charcoal center, pins on all 4 sides) -->
+    <g transform="translate(708, 72)">
+      <g fill="#C8CACF">
+        <!-- Top & bottom silver pins (5 each) -->
+        <rect x="-10" y="-17.8" width="2.1" height="5.8" rx="0.9" />
+        <rect x="-5.5" y="-17.8" width="2.1" height="5.8" rx="0.9" />
+        <rect x="-1.05" y="-17.8" width="2.1" height="5.8" rx="0.9" />
+        <rect x="3.4" y="-17.8" width="2.1" height="5.8" rx="0.9" />
+        <rect x="7.9" y="-17.8" width="2.1" height="5.8" rx="0.9" />
+
+        <rect x="-10" y="12" width="2.1" height="5.8" rx="0.9" />
+        <rect x="-5.5" y="12" width="2.1" height="5.8" rx="0.9" />
+        <rect x="-1.05" y="12" width="2.1" height="5.8" rx="0.9" />
+        <rect x="3.4" y="12" width="2.1" height="5.8" rx="0.9" />
+        <rect x="7.9" y="12" width="2.1" height="5.8" rx="0.9" />
+
+        <!-- Left & right silver pins aligned with exact trace Y coordinates -->
+        <rect x="-17.8" y="-8.2" width="5.8" height="2.0" rx="0.8" />
+        <rect x="-17.8" y="-3.2" width="5.8" height="2.0" rx="0.8" />
+        <rect x="-17.8" y="1.8" width="5.8" height="2.0" rx="0.8" />
+        <rect x="-17.8" y="6.5" width="5.8" height="2.0" rx="0.8" />
+
+        <rect x="12" y="-8.2" width="5.8" height="2.0" rx="0.8" />
+        <rect x="12" y="-3.2" width="5.8" height="2.0" rx="0.8" />
+        <rect x="12" y="1.8" width="5.8" height="2.0" rx="0.8" />
+        <rect x="12" y="6.5" width="5.8" height="2.0" rx="0.8" />
+      </g>
+      <!-- Outer gold body + matte charcoal die -->
+      <rect x="-12.6" y="-12.6" width="25.2" height="25.2" rx="4" fill="#181715" stroke="url(#goldMain)" stroke-width="2.3" />
+      <rect x="-9.6" y="-9.6" width="19.2" height="19.2" rx="2.4" fill="#23211D" stroke="#080808" stroke-width="1" />
+      <!-- Crisp white </> glyph -->
+      <path d="M -3.5 -3.6 L -6.9 0 L -3.5 3.6 M 3.5 -3.6 L 6.9 0 L 3.5 3.6 M 1.4 -4.6 L -1.4 4.6" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Fluid Tilted Elliptical Gold Orbital Swoosh (back upper loop behind top of M/G) -->
+    <path d="M 702 103 C 734 90, 773 89, 783 102 C 788 109, 783 120, 772 130 C 779 119, 780 110, 774 104 C 765 95, 735 95, 702 103 Z" fill="url(#goldSwoosh)" />
+
+    <!-- Iconic Bold Pure White Serif VMG Monogram -->
+    <text x="708" y="146" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="700" letter-spacing="-4.2">VMG</text>
+
+    <!-- Fluid Tilted Elliptical Gold Orbital Swoosh (bold foreground crescent sweeping across G under VMG) -->
+    <path d="M 782 102 C 789 114, 775 134, 742 150 C 703 169, 655 174, 642 162 C 636 156, 640 146, 649 138 C 645 145, 645 151, 650 156 C 662 166, 703 159, 739 142 C 768 128, 782 112, 782 102 Z" fill="url(#goldSwoosh)" />
+    <!-- Subtle inner shadow rim separating foreground gold swoosh cleanly from white G -->
+    <path d="M 776 116 C 768 126, 752 136, 731 146" fill="none" stroke="#010101" stroke-width="1.35" opacity="0.32" stroke-linecap="round" />
+
+    <!-- Crest Horizontal Tapered Divider + Central 4-Point Diamond Star -->
+    <g>
+      <polygon points="642,175.5 698,174.6 698,176.4" fill="url(#ruleLeft)" />
+      <polygon points="718,174.6 774,175.5 718,176.4" fill="url(#ruleRight)" />
+      <path class="star-twinkle" d="M 708 169.8 L 709.7 173.8 L 713.7 175.5 L 709.7 177.2 L 708 181.2 L 706.3 177.2 L 702.3 175.5 L 706.3 173.8 Z" fill="#FFFFFF" />
+    </g>
+
+    <!-- Three Pillar Icons + Dividers + Labels: Embedded | IOT | EDGE AI (with generous breathing room) -->
+    <g transform="translate(0, 2)">
+      <!-- Divider lines spaced cleanly from Embedded/IOT/EDGE AI labels -->
+      <line x1="687" y1="184" x2="687" y2="214" stroke="#C6C8CC" stroke-width="1.1" opacity="0.72" />
+      <line x1="730" y1="184" x2="730" y2="214" stroke="#C6C8CC" stroke-width="1.1" opacity="0.72" />
+
+      <!-- Pillar 1: Embedded (Microchip icon) -->
+      <g transform="translate(662, 195)" fill="none" stroke="#ECEEF0" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="-5.5" y="-5.5" width="11" height="11" rx="1.6" />
+        <rect x="-2.8" y="-2.8" width="5.6" height="5.6" rx="0.6" stroke-width="1.05" />
+        <path d="M -3.2 -8.2 V -5.5 M 0 -8.2 V -5.5 M 3.2 -8.2 V -5.5" />
+        <path d="M -3.2 5.5 V 8.2 M 0 5.5 V 8.2 M 3.2 5.5 V 8.2" />
+        <path d="M -8.2 -3.2 H -5.5 M -8.2 0 H -5.5 M -8.2 3.2 H -5.5" />
+        <path d="M 5.5 -3.2 H 8.2 M 5.5 0 H 8.2 M 5.5 3.2 H 8.2" />
+      </g>
+      <text x="662" y="213" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="7.8" font-weight="600" letter-spacing="0.15">Embedded</text>
+
+      <!-- Pillar 2: IOT (Cloud + Wi-Fi arcs) -->
+      <g transform="translate(708.5, 195)" fill="none" stroke="#ECEEF0" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M -6.5 4.8 H 6.8 A 3.4 3.4 0 0 0 7.2 -1.9 A 4.8 4.8 0 0 0 -1.8 -3.6 A 3.6 3.6 0 0 0 -6.5 4.8 Z" />
+        <path d="M -3.2 1.1 A 4.4 4.4 0 0 1 3.2 1.1" stroke-width="1.1" />
+        <path d="M -1.7 2.8 A 2.3 2.3 0 0 1 1.7 2.8" stroke-width="1.1" />
+        <circle cx="0" cy="4.2" r="0.65" fill="#FFFFFF" stroke="none" />
+      </g>
+      <text x="708.5" y="213" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" letter-spacing="0.5">IOT</text>
+
+      <!-- Pillar 3: EDGE AI (Split brain + neural nodes) -->
+      <g transform="translate(754, 195)" fill="none" stroke="#ECEEF0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="0" y1="-6.8" x2="0" y2="6.8" />
+        <!-- Left hemisphere (organic brain) -->
+        <path d="M 0 -6.2 C -3.8 -6.5 -5.8 -3.8 -5.4 -1.4 C -7.2 -0.6 -7.4 2.4 -5.3 3.4 C -5.4 5.7 -2.9 6.9 0 6.2" />
+        <path d="M -3.6 -3.2 C -2.2 -3.2 -2.0 -1.2 -3.4 -0.8" stroke-width="0.95" />
+        <path d="M -3.9 2.2 C -2.4 1.6 -1.6 3.4 -2.8 4.4" stroke-width="0.95" />
+        <!-- Right hemisphere (circuit traces + nodes) -->
+        <path d="M 0 -4.2 H 3.8 L 5.6 -5.6" stroke-width="1.05" />
+        <path d="M 0 -0.8 H 6.6" stroke-width="1.05" />
+        <path d="M 0 2.6 H 3.6 L 5.4 4.2" stroke-width="1.05" />
+        <circle cx="6.2" cy="-6.0" r="1.15" fill="#ECEEF0" stroke="none" />
+        <circle cx="7.4" cy="-0.8" r="1.15" fill="#ECEEF0" stroke="none" />
+        <circle cx="6.0" cy="4.7" r="1.15" fill="#ECEEF0" stroke="none" />
+        <circle cx="2.6" cy="-4.2" r="0.7" fill="#D1A964" stroke="none" />
+        <circle cx="2.8" cy="2.6" r="0.7" fill="#D1A964" stroke="none" />
+      </g>
+      <text x="754" y="213" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="7.8" font-weight="600" letter-spacing="0.2">EDGE AI</text>
     </g>
   </g>
-  <g transform="translate(685.0, 140.17) scale(1, 0.57735)">
-    <g class="fan-rotor">
-      <g transform="rotate(0.0)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#FFFFFF" stroke="#05070B" stroke-width="1.25" stroke-linejoin="round" /><path d="M 11.4,0.8 C 17.0,2.8 22.8,4.6 27.2,6.2" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-linecap="round" opacity="0.9" /></g>
-        <g transform="rotate(51.43)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#FFFFFF" stroke="#05070B" stroke-width="1.25" stroke-linejoin="round" /><path d="M 11.4,0.8 C 17.0,2.8 22.8,4.6 27.2,6.2" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-linecap="round" opacity="0.9" /></g>
-        <g transform="rotate(102.86)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#FFFFFF" stroke="#05070B" stroke-width="1.25" stroke-linejoin="round" /><path d="M 11.4,0.8 C 17.0,2.8 22.8,4.6 27.2,6.2" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-linecap="round" opacity="0.9" /></g>
-        <g transform="rotate(154.29)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#FFFFFF" stroke="#05070B" stroke-width="1.25" stroke-linejoin="round" /><path d="M 11.4,0.8 C 17.0,2.8 22.8,4.6 27.2,6.2" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-linecap="round" opacity="0.9" /></g>
-        <g transform="rotate(205.71)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#FFFFFF" stroke="#05070B" stroke-width="1.25" stroke-linejoin="round" /><path d="M 11.4,0.8 C 17.0,2.8 22.8,4.6 27.2,6.2" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-linecap="round" opacity="0.9" /></g>
-        <g transform="rotate(257.14)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#FFFFFF" stroke="#05070B" stroke-width="1.25" stroke-linejoin="round" /><path d="M 11.4,0.8 C 17.0,2.8 22.8,4.6 27.2,6.2" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-linecap="round" opacity="0.9" /></g>
-        <g transform="rotate(308.57)"><path d="M 9.5,-2.4 C 15.5,-8.5 23.0,-9.5 29.8,-2.8 A 30.2,30.2 0 0,1 28.4,8.6 C 21.2,6.4 14.5,4.2 9.5,2.4 Z" fill="#FFFFFF" stroke="#05070B" stroke-width="1.25" stroke-linejoin="round" /><path d="M 11.4,0.8 C 17.0,2.8 22.8,4.6 27.2,6.2" fill="none" stroke="#CBD5E1" stroke-width="1.4" stroke-linecap="round" opacity="0.9" /></g>
-    </g>
-    <circle cx="0" cy="0" r="10.2" fill="#FFFFFF" stroke="#05070B" stroke-width="1.25" />
-    <circle cx="0" cy="0" r="7.2" fill="none" stroke="#CBD5E1" stroke-width="1.0" />
-    <circle cx="0" cy="0" r="3.6" fill="#5FE3F0" filter="url(#glowDot)" />
-  </g>
-
-  <rect x="44" y="46" width="5" height="199" rx="2.5" fill="url(#accentBar)" />
-
-  <rect x="66" y="46" width="216" height="28" rx="14" fill="#0F223A" stroke="#1E4E68" stroke-width="1" />
-  <circle cx="82" cy="60" r="4" fill="#5FE3F0" />
-  <text x="94" y="64.5" fill="#4E9BF5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.1">EMBEDDED · IIOT · EDGE AI</text>
-
-  <text x="66" y="118" fill="#E3E5E4" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-weight="700" letter-spacing="-0.5">Venkata Manohar Goplar</text>
-  <text x="66" y="152" fill="#A3AEBB" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500">Embedded Systems &amp; IoT Engineer · Hyderabad</text>
-  <text x="66" y="180" fill="#7C8792" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400">Firmware · IIoT Telemetry · Edge AI · Hardware</text>
-
-  <rect x="66" y="211" width="302" height="34" rx="9" fill="#5FE3F0" opacity="0.22" />
-  <rect x="66" y="208" width="302" height="34" rx="9" fill="#0D2426" stroke="#1F8294" stroke-width="1.2" />
-  <circle class="status-dot" cx="84" cy="225" r="4.5" fill="#5FE3F0" />
-  <text x="98" y="229.5" fill="#5FE3F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Open to Embedded, Firmware &amp; IIoT Roles</text>
 </svg>
