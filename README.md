@@ -7,44 +7,68 @@
 </p>
 
 <p align="center">
+  I build sensor-to-dashboard systems: firmware, telemetry, on-device vision and the boards underneath.<br>
+  <b>Looking for embedded, IoT and edge AI internships</b> in Hyderabad or remote.
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg">
-    <img alt="Core Stack: Firmware and MCUs, IIoT and Protocols (ThingsBoard learning, RPC learning), Edge AI and Vision, Hardware and CAD (KiCad, PlatformIO, Wokwi; learning EasyEDA, Altium, Fusion 360, Proteus)" src="./assets/stack-light.svg" width="900">
+    <img alt="Core stack: firmware and MCUs, IIoT and protocols, edge AI and vision, hardware and CAD" src="./assets/stack-light.svg" width="900">
   </picture>
 </p>
 
 ## Featured Builds
 
-| Project | What It Does | Stack | Links |
-| :--- | :--- | :--- | :--- |
-| **PlantPulse IIoT** | Conveyor motor predictive maintenance with 3D digital twin, 512 Hz FFT, and Isolation Forest anomaly detection. Tested on simulated motors: 100/100 injected faults detected. | Python, MQTT, FFT, Isolation Forest | [Repo](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform) · [3D Demo](https://venkatamanohar369.github.io/IIOT-Predictive-Maintenance-Platform/) |
-| **LabelFree-RegTest** | Label-free behavioural regression testing and release gating for compressed edge AI models.<br>**Results (8,000 unlabelled CIFAR-10 probes; 1.1035 MB ONNX FP32 vs 0.3248 MB OpenVINO INT8):** 100.0% (6/6) held-out TEST regression detection (`Spearman r = 0.8556`, `14.29%` false-alarm rate) and `0.1179 ms/img` CPU inference. | Python, PyTorch, ONNX Runtime, OpenVINO | [Repo](https://github.com/Venkatamanohar369/Preventing-Silent-Failures-in-Compressed-Edge-AI-Models) |
-| **PredBelt** | Conveyor belt defect detection and health monitoring HMI with ESP32 serial telemetry. | YOLOv8n, ESP32, Raspberry Pi 4B, Streamlit | [Repo](https://github.com/Venkatamanohar369/sih26008) |
-| **ESP32-CAM Robot** | Surveillance robot with live MJPEG stream, PIR capture, ultrasonic stop, and Telegram alerts. | C++, PlatformIO, ESP32-CAM, Arduino Nano | [Repo](https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot) |
-| **Smart Greenhouse** | No-code IoT rule engine with real-time telemetry and actuator control. | ESP32, MQTT, Google Blockly, Wokwi | [Repo](https://github.com/Venkatamanohar369/Smart-Greenhouse-Automation-System) |
-| **Portfolio Website** | Personal Embedded Systems and IoT portfolio and resume site. | HTML, WebGL, CSS, JavaScript | [Repo](https://github.com/Venkatamanohar369/Venkatamanohar369.github.io) · [Live](https://venkatamanohar369.github.io/) |
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/Venkatamanohar369/sih26008"><img src="./assets/proof-predbelt.jpg" alt="PredBelt benchtop conveyor rig" width="100%"></a>
+<h3><a href="https://github.com/Venkatamanohar369/sih26008">PredBelt</a></h3>
+<p>Conveyor belt splice and damage monitoring on a physical rig. Built for Smart India Hackathon, where I led a team of six.</p>
+<p><code>YOLOv8n</code> <code>ESP32</code> <code>Raspberry Pi 4B</code> <code>Streamlit</code></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform"><img src="./assets/proof-plantpulse.jpg" alt="PlantPulse plant floor dashboard with an active motor alert" width="100%"></a>
+<h3><a href="https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform">PlantPulse IIoT</a></h3>
+<p>Predictive maintenance for conveyor motors. Detected 100/100 injected faults on <b>simulated</b> motors.</p>
+<p><code>Python</code> <code>MQTT</code> <code>FFT</code> <code>Isolation Forest</code> · <a href="https://venkatamanohar369.github.io/IIOT-Predictive-Maintenance-Platform/">3D demo</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/Venkatamanohar369/Preventing-Silent-Failures-in-Compressed-Edge-AI-Models"><img src="./assets/proof-regtest.jpg" alt="Risk score compared with true accuracy drop across model variants" width="100%"></a>
+<h3><a href="https://github.com/Venkatamanohar369/Preventing-Silent-Failures-in-Compressed-Edge-AI-Models">LabelFree-RegTest</a></h3>
+<p>Blocks bad compressed models without labelled data. On held-out variants: 6/6 regressions caught, 1/7 false alarms.</p>
+<p><code>PyTorch</code> <code>ONNX Runtime</code> <code>OpenVINO</code></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/Venkatamanohar369/96_LED_Array_PCB_Remastered_by_VMG"><img src="./assets/proof-pcb.jpg" alt="Fabricated 96 white LED array board" width="100%"></a>
+<h3><a href="https://github.com/Venkatamanohar369/96_LED_Array_PCB_Remastered_by_VMG">96-LED Array PCB</a></h3>
+<p>KiCad design. V1 fabricated at T-Works and tested; V2 passes ERC/DRC and is not yet fabricated.</p>
+<p><code>KiCad 10</code> <code>MOSFET PWM</code></p>
+</td>
+</tr>
+</table>
 
-## PCB Design (KiCad 10)
+### More builds
 
-| Board | What It Is | Status | Link |
-| :--- | :--- | :--- | :--- |
-| **96 White LED Array** | 12 V single-sided array with BC547 + MOSFET PWM drive. | V1 fabricated at T-Works and tested. V2 passes ERC/DRC, not yet fabricated. | [Repo](https://github.com/Venkatamanohar369/96_LED_Array_PCB_Remastered_by_VMG) |
-| **R260 Motor Breakout** | 25 x 30 mm breadboard breakout for a 3-6 V DC motor. Original design by EdgeFX, redrawn and upgraded by me with AI assistance. | Original board tested. Upgrade passes ERC/DRC, not yet fabricated. | [Repo](https://github.com/Venkatamanohar369/R260-motor-pcb-stem) |
+| Project | What It Does | Stack |
+| :--- | :--- | :--- |
+| [**ESP32-CAM Robot**](https://github.com/Venkatamanohar369/ESP32-CAM-Smart-Obstacle-Detection-and-Capturing-Robot) | Live MJPEG stream, PIR capture, ultrasonic stop, Telegram alerts | C++, PlatformIO, Arduino Nano |
+| [**Smart Greenhouse**](https://github.com/Venkatamanohar369/Smart-Greenhouse-Automation-System) | No-code IoT rule engine with telemetry and actuator control | ESP32, MQTT, Blockly, Wokwi |
+| [**R260 Motor Breakout**](https://github.com/Venkatamanohar369/R260-motor-pcb-stem) | Redraw and upgrade of an EdgeFX design (AI-assisted). Original tested; upgrade not yet fabricated | KiCad 10 |
+| [**Portfolio Website**](https://venkatamanohar369.github.io/) | Personal portfolio and resume site | HTML, WebGL, JavaScript |
 
-## Hardware, Labs & Foundations
+<details>
+<summary><b>Labs and foundations</b></summary>
 
 | Repository | Focus | Stack | Link |
 | :--- | :--- | :--- | :--- |
 | **IR Visitor Counter & Alerts** | IR visitor detection with SMTP email notifications. | Arduino Uno, NodeMCU, SMTP, Python | [Repo](https://github.com/Venkatamanohar369/IR-Visitor-Counter-Email-Alerts) |
 | **Smart Gate Robotics** | Automated gate robotics with visual rule programming and dashboard. | Arduino, Blockly, JavaScript, Wokwi | [Repo](https://github.com/Venkatamanohar369/smart-gate-robotics-assignment) |
 | **Embedded & Edge AI Foundations** | Bare-metal C/STM32, UART/SPI/I2C/CAN, RTOS, Linux drivers, Edge AI, and PCB design. | C, Python, Makefile | [Repo](https://github.com/Venkatamanohar369/Embedded-EdgeAI-Foundations) |
-
-<details>
-<summary>More repositories</summary>
-
-| Repository | Focus | Stack | Link |
-| :--- | :--- | :--- | :--- |
 | **C Drills** | Bit manipulation, operators, and systems C drills. | C | [Repo](https://github.com/Venkatamanohar369/c-drills) |
 | **Lab Notes** | C/C++ and Embedded C programming notes. | Markdown, C/C++ | [Repo](https://github.com/Venkatamanohar369/lab-notes) |
 
