@@ -79,12 +79,10 @@
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
-    <clipPath id="bannerClip">
-      <rect width="900" height="290" rx="14" />
-    </clipPath>
   </defs>
 
   <rect width="900" height="290" rx="14" fill="url(#bgGrad)" />
+  <rect x="0.75" y="0.75" width="898.5" height="288.5" rx="13.5" fill="none" stroke="#CBCCCF" stroke-width="1.5" />
 
   <g mask="url(#gridMask)" stroke="#CBCCCF" stroke-width="0.9" opacity="0.55">
     <line x1="673.83" y1="-16.2" x2="338.68" y2="177.3" />
@@ -124,9 +122,7 @@
     <line x1="1053.67" y1="203.1" x2="718.52" y2="396.6" />
     <line x1="316.33" y1="203.1" x2="651.48" y2="396.6" />
   </g>
-  <g clip-path="url(#bannerClip)">
   <ellipse cx="685.0" cy="159.0" rx="205" ry="125" fill="url(#sceneGlow)" />
-  <g transform="translate(748.0, 150.0) scale(1.72) translate(-685.0, -152.0)">
   <polygon points="685.0,90.23 841.4,180.53 685.0,270.82 528.6,180.53" fill="#77787A" opacity="0.35" filter="url(#softBlur)" />
 <g>
   <polygon points="528.6,164.83 685.0,255.13 685.0,263.3 528.6,173.0" fill="#141415" stroke="#3D3D3D" stroke-width="1.0" stroke-linejoin="round" />
@@ -158,6 +154,7 @@
   <ellipse cx="604.94" cy="139.78" rx="3.3" ry="2.0" fill="#626365" />
   <path d="M 722.24 175.26 L 744.58 188.16 L 766.93 188.16" fill="none" stroke="#626365" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
   <ellipse cx="766.93" cy="188.16" rx="3.3" ry="2.0" fill="#626365" />
+  <g transform="translate(685.00, 164.83) scale(1.62) translate(-685.00, -164.83)">
   <polygon points="685.0,129.14 749.24,166.23 685.0,203.31 620.76,166.23" fill="#77787A" opacity="0.52" filter="url(#chipShadow)" />
 <g>
   <polygon points="668.06,134.19 674.01,137.63 674.01,140.64 668.06,137.2" fill="#BDBFC2" />
@@ -372,9 +369,6 @@
   </g>
 
   </g>
-  </g>
-  <rect x="0.75" y="0.75" width="898.5" height="288.5" rx="13.5" fill="none" stroke="#CBCCCF" stroke-width="1.5" />
-
   <rect x="44" y="46" width="5" height="199" rx="2.5" fill="url(#accentBar)" />
 
   <rect x="66" y="46" width="216" height="28" rx="14" fill="#FCFCFC" stroke="#CBCCCF" stroke-width="1" />
