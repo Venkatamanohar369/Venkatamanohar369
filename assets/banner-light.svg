@@ -51,13 +51,13 @@
       <stop offset="100%" stop-color="#FFFFFF" />
     </linearGradient>
     <linearGradient id="accentBar" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#D0A962" />
-      <stop offset="100%" stop-color="#C3A354" />
+      <stop offset="0%" stop-color="#555555" />
+      <stop offset="100%" stop-color="#4A4A4A" />
     </linearGradient>
     <radialGradient id="sceneGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#C3A354" stop-opacity="0.22" />
-      <stop offset="65%" stop-color="#D0A962" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#D0A962" stop-opacity="0" />
+      <stop offset="0%" stop-color="#4A4A4A" stop-opacity="0.22" />
+      <stop offset="65%" stop-color="#555555" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#555555" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="gridMaskGrad" cx="68%" cy="50%" r="52%">
       <stop offset="0%" stop-color="white" stop-opacity="0.6" />
@@ -125,28 +125,28 @@
   <ellipse cx="685.0" cy="159.0" rx="205" ry="125" fill="url(#sceneGlow)" />
   <polygon points="685.0,90.23 841.4,180.53 685.0,270.82 528.6,180.53" fill="#77787A" opacity="0.35" filter="url(#softBlur)" />
 <g>
-  <polygon points="528.6,164.83 685.0,255.13 685.0,263.3 528.6,173.0" fill="#141415" stroke="#6E5737" stroke-width="1.0" stroke-linejoin="round" />
-  <polygon points="841.4,164.83 685.0,255.13 685.0,263.3 841.4,173.0" fill="#020203" stroke="#6E5737" stroke-width="1.0" stroke-linejoin="round" />
-  <polygon points="685.0,74.53 841.4,164.83 685.0,255.13 528.6,164.83" fill="#1C1D1E" stroke="#6E5737" stroke-width="1.0" stroke-linejoin="round" />
+  <polygon points="528.6,164.83 685.0,255.13 685.0,263.3 528.6,173.0" fill="#141415" stroke="#3D3D3D" stroke-width="1.0" stroke-linejoin="round" />
+  <polygon points="841.4,164.83 685.0,255.13 685.0,263.3 841.4,173.0" fill="#020203" stroke="#3D3D3D" stroke-width="1.0" stroke-linejoin="round" />
+  <polygon points="685.0,74.53 841.4,164.83 685.0,255.13 528.6,164.83" fill="#1C1D1E" stroke="#3D3D3D" stroke-width="1.0" stroke-linejoin="round" />
 </g>
-  <polygon points="685.0,81.84 828.37,164.62 685.0,247.39 541.63,164.62" fill="none" stroke="#6E5737" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.85" />
-  <ellipse cx="685.0" cy="89.36" rx="6.5" ry="3.8" fill="#D0A962" opacity="0.9" />
+  <polygon points="685.0,81.84 828.37,164.62 685.0,247.39 541.63,164.62" fill="none" stroke="#3D3D3D" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.85" />
+  <ellipse cx="685.0" cy="89.36" rx="6.5" ry="3.8" fill="#555555" opacity="0.9" />
   <ellipse cx="685.0" cy="89.36" rx="3.0" ry="1.8" fill="#1C1D1E" />
-  <ellipse cx="815.34" cy="164.62" rx="6.5" ry="3.8" fill="#D0A962" opacity="0.9" />
+  <ellipse cx="815.34" cy="164.62" rx="6.5" ry="3.8" fill="#555555" opacity="0.9" />
   <ellipse cx="815.34" cy="164.62" rx="3.0" ry="1.8" fill="#1C1D1E" />
-  <ellipse cx="685.0" cy="239.87" rx="6.5" ry="3.8" fill="#D0A962" opacity="0.9" />
+  <ellipse cx="685.0" cy="239.87" rx="6.5" ry="3.8" fill="#555555" opacity="0.9" />
   <ellipse cx="685.0" cy="239.87" rx="3.0" ry="1.8" fill="#1C1D1E" />
-  <ellipse cx="554.66" cy="164.62" rx="6.5" ry="3.8" fill="#D0A962" opacity="0.9" />
+  <ellipse cx="554.66" cy="164.62" rx="6.5" ry="3.8" fill="#555555" opacity="0.9" />
   <ellipse cx="554.66" cy="164.62" rx="3.0" ry="1.8" fill="#1C1D1E" />
-  <path d="M 671.97 139.78 L 653.35 129.03 L 653.35 118.28 L 675.69 105.38" fill="none" stroke="#D0A962" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" />
-  <path class="trace-draw" pathLength="100" d="M 671.97 139.78 L 653.35 129.03 L 653.35 118.28 L 675.69 105.38" fill="none" stroke="#D0A962" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-  <ellipse cx="675.69" cy="105.38" rx="3.3" ry="2.0" fill="#D0A962" />
+  <path d="M 671.97 139.78 L 653.35 129.03 L 653.35 118.28 L 675.69 105.38" fill="none" stroke="#555555" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" />
+  <path class="trace-draw" pathLength="100" d="M 671.97 139.78 L 653.35 129.03 L 653.35 118.28 L 675.69 105.38" fill="none" stroke="#555555" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse cx="675.69" cy="105.38" rx="3.3" ry="2.0" fill="#555555" />
   <path d="M 642.18 172.03 L 623.56 182.78 L 601.21 182.78 L 578.87 169.88" fill="none" stroke="#C2C4C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" />
   <path class="trace-draw" pathLength="100" d="M 642.18 172.03 L 623.56 182.78 L 601.21 182.78 L 578.87 169.88" fill="none" stroke="#C2C4C8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
   <ellipse cx="578.87" cy="169.88" rx="3.3" ry="2.0" fill="#C2C4C8" />
-  <path d="M 701.76 187.08 L 720.38 197.83 L 720.38 210.73 L 696.17 224.71" fill="none" stroke="#D0A962" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" />
-  <path class="trace-draw" pathLength="100" d="M 701.76 187.08 L 720.38 197.83 L 720.38 210.73 L 696.17 224.71" fill="none" stroke="#D0A962" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-  <ellipse cx="696.17" cy="224.71" rx="3.3" ry="2.0" fill="#D0A962" />
+  <path d="M 701.76 187.08 L 720.38 197.83 L 720.38 210.73 L 696.17 224.71" fill="none" stroke="#555555" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" />
+  <path class="trace-draw" pathLength="100" d="M 701.76 187.08 L 720.38 197.83 L 720.38 210.73 L 696.17 224.71" fill="none" stroke="#555555" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse cx="696.17" cy="224.71" rx="3.3" ry="2.0" fill="#555555" />
   <path d="M 724.1 154.83 L 742.72 144.08 L 768.79 144.08 L 792.99 158.06" fill="none" stroke="#C2C4C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.38" />
   <path class="trace-draw" pathLength="100" d="M 724.1 154.83 L 742.72 144.08 L 768.79 144.08 L 792.99 158.06" fill="none" stroke="#C2C4C8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
   <ellipse cx="792.99" cy="158.06" rx="3.3" ry="2.0" fill="#C2C4C8" />
@@ -364,21 +364,21 @@
     </g>
     <circle cx="0" cy="0" r="10.2" fill="#FFFFFF" stroke="#010101" stroke-width="1.25" />
     <circle cx="0" cy="0" r="7.2" fill="none" stroke="#CBCCCF" stroke-width="1.0" />
-    <circle cx="0" cy="0" r="3.6" fill="#C3A354" filter="url(#glowDot)" />
+    <circle cx="0" cy="0" r="3.6" fill="#4A4A4A" filter="url(#glowDot)" />
   </g>
 
   <rect x="44" y="46" width="5" height="199" rx="2.5" fill="url(#accentBar)" />
 
   <rect x="66" y="46" width="216" height="28" rx="14" fill="#FCFCFC" stroke="#CBCCCF" stroke-width="1" />
-  <circle cx="82" cy="60" r="4" fill="#C3A354" />
-  <text x="94" y="64.5" fill="#533E22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.1">EMBEDDED · IIOT · EDGE AI</text>
+  <circle cx="82" cy="60" r="4" fill="#4A4A4A" />
+  <text x="94" y="64.5" fill="#303030" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.1">EMBEDDED · IIOT · EDGE AI</text>
 
   <text x="66" y="118" fill="#010101" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-weight="700" letter-spacing="-0.5">Venkata Manohar Goplar</text>
   <text x="66" y="152" fill="#626365" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500">Embedded Systems &amp; IoT · B.Tech 2028 · Hyderabad</text>
   <text x="66" y="180" fill="#77787A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400">Firmware · IIoT Telemetry · Edge AI · Hardware</text>
 
-  <rect x="66" y="211" width="302" height="34" rx="9" fill="#C3A354" opacity="0.22" />
-  <rect x="66" y="208" width="302" height="34" rx="9" fill="#FCFCFC" stroke="#C3A354" stroke-width="1.2" />
-  <circle class="status-dot" cx="84" cy="225" r="4.5" fill="#413014" />
-  <text x="98" y="229.5" fill="#413014" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Open to Embedded &amp; IoT Internships</text>
+  <rect x="66" y="211" width="302" height="34" rx="9" fill="#4A4A4A" opacity="0.22" />
+  <rect x="66" y="208" width="302" height="34" rx="9" fill="#FCFCFC" stroke="#4A4A4A" stroke-width="1.2" />
+  <circle class="status-dot" cx="84" cy="225" r="4.5" fill="#242424" />
+  <text x="98" y="229.5" fill="#242424" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Open to Embedded &amp; IoT Internships</text>
 </svg>

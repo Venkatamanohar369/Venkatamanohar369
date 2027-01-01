@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 40" width="138" height="40" role="img" aria-label="Portfolio">
   <rect x="2" y="6" width="134" height="32" rx="9" fill="#010101" />
-  <rect x="2" y="2" width="134" height="32" rx="9" fill="#191919" stroke="#6E5737" stroke-width="1.2" />
-  <g transform="translate(30, 10)" fill="none" stroke="#D0A962" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="2" y="2" width="134" height="32" rx="9" fill="#191919" stroke="#3D3D3D" stroke-width="1.2" />
+  <g transform="translate(30, 10)" fill="none" stroke="#555555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="8" cy="8" r="6.2" />
     <ellipse cx="8" cy="8" rx="2.7" ry="6.2" />
     <path d="M1.9 8h12.2" />
